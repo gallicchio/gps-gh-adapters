@@ -236,6 +236,11 @@ def export_gerbers():
         p = os.path.join(OUT, "%s_assembly_%s.pdf" % (NAME, side))
         run(["pcb", "export", "pdf", "-o", p, "--layers", layers, "--mode-single", "--exclude-value"]
             + (["--mirror"] if mirror else []) + [PCB])
+        # the PDF records when it was made: the design date instead, so it rebuilds byte for byte
+        d = (BI.DATE.replace("-", ":") + ":00:00:00").encode()     # KiCad writes D:2026:10:09:14:44:14
+        b = open(p, "rb").read()
+        b = re.sub(rb"(/(?:CreationDate|ModDate) *\(D:)[\d:]+", lambda m: m.group(1) + d, b)
+        open(p, "wb").write(b)
     return zpath, sorted(os.listdir(gerb))
 
 
@@ -399,6 +404,19 @@ def main(argv):
     N.append("  Files: %s" % ", ".join(gfiles))
     N.append("")
     N.append("ORDER: %d boards, %d of them assembled." % (boards, assembled))
+    N.append("")
+    N.append("ORDER FORM (JLCPCB, as read in 2026; their form changes, so leave anything not listed at its default)")
+    N.append("  PCB: base material FR-4, 2 layers, dimensions from the Gerbers (%.1f x %.1f mm), PCB qty %d," % (bj["w"], bj["h"], boards))
+    N.append("       single PCB (no panel), thickness 1.6 mm, color green, silkscreen white,")
+    N.append("       surface finish LeadFree HASL, outer copper 1 oz, via covering tented,")
+    N.append("       Mark on PCB / order number: Remove Mark.")
+    N.append("  PCB Assembly: on; PCBA type Economic; assembly side Top; PCBA qty %d;" % assembled)
+    N.append("       Confirm Parts Placement: YES (see PLACEMENT_CHECKS.txt: some rotations are predicted).")
+    N.append("  Then: upload %s_bom.csv and %s_cpl_jlcpcb_upload.csv; every part should match its LCSC code"
+             % (NAME, NAME))
+    N.append("       with nothing left unselected; in the placement preview check the parts PLACEMENT_CHECKS.txt lists.")
+    N.append("  If JLCPCB asks about parts at the board edge (the GH headers' mouths are 0.5-0.9 mm inside it):")
+    N.append("       they are side-entry connectors meant to sit at the edge; accept edge rails if they offer them.")
     N.append("")
     N.append("ASSEMBLY (JLCPCB economic PCBA, top side only%s)" % (", plus one through-hole part" if n_tht else ""))
     N.append("  Upload %s_bom.csv and %s_cpl_jlcpcb_upload.csv: %d placements, %d BOM lines, %d Extended (%s)."

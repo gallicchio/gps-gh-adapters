@@ -3,7 +3,7 @@ FOOTPRINT vs ORDERED PART -- does the part fit the copper?
 
 board  ../hardware/GPS_10to8/GPS_10to8.kicad_pcb
 BOM    release/GPS_10to8/GPS_10to8_bom.csv
-run    2026-10-09T02:36:57-07:00
+run    2026-10-09T14:46:06-07:00
 6 footprint(s) placed, 21 drill(s) on the board
 
   ok C15849      C_0603_1608Metric                            C0603              2 placement(s)

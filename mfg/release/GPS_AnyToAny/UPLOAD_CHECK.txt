@@ -1,0 +1,30 @@
+GPS_AnyToAny rev A: UPLOAD CHECK (from mfg/upload_check.py, reading this folder)
+
+  ok    every release file present
+  ok    Gerber zip: 14 files, every layer, both drill files and the job file
+  ok    job file: 2 layers, 1.6 mm thick
+  ok    job file: board 44.10 x 93.10 mm over the outline's 0.1 mm line (the design: 44.00 x 93.00)
+  ok    Edge.Cuts outline 44.00 x 93.00 mm, from the bottom-left corner (0.00, 0.00)
+  ok    PTH drill: 85 holes = 65 vias + 20 through-hole pads
+  ok    NPTH drill: 4 holes = 4 mounting holes
+  ok    drill files in millimetres
+  ok    top paste: 85 openings for 85 SMD pads (none on vias, holes or fiducials)
+  ok    bottom paste empty: nothing placed on the back
+  ok    3 fiducials on the board
+  ok    F.Cu Gerber says copper L1, top
+  ok    BOM and CPL: the same 19 designators, each once
+  ok    BOM: 11 lines, one per LCSC code
+  ok    CPL: every placement on the top
+  ok    hand_solder.csv: its header only, nothing to solder by hand
+  ok    stock: every code has at least ten times what the order buys (asked 2026-10-09T14:42 to 2026-10-09T14:42)
+  ok    DRC (committed result): 0 items, every severity, with parity
+  ok    ERC (committed result): 0 items
+  ok    no absolute paths in the release
+        capacitors: C15849 is 1 uF 50 V X5R 0603, the XC6206's input and output (its datasheet asks for
+        1 uF ceramic; X5R is right for a regulator, it sets no frequency).
+        regulator: XC6206 from 5.25 V to 3.3 V at its worst load, about 10 mA (the safety LED and switch,
+        the GPS's LED driver, three 1 mA lamps): 20 mW in SOT-23, a few degrees.
+        fuse: none. The 5 V comes from the flight controller's GPS port, which limits it; the board's
+        copper (0.5 mm, two vias) and the GH contacts (1 A) carry more than any GPS draws (an H-RTK F9P: 250 mA).
+
+READY TO UPLOAD

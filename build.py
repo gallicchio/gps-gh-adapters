@@ -18,6 +18,7 @@ The steps and the scripts they run:
                tools/check_pinout.py (every port pin against gen/pinout.py)
     board      gen/board.py, tools/pcb_check.py (DRC at every severity, with parity)
     release    mfg/make_release.py           mfg/release/<board>/: what to upload to JLCPCB
+               mfg/upload_check.py           reads that folder back: UPLOAD_CHECK.txt
     docs       tools/make_docs.py, tools/render_3d.py   docs/: pinouts, schematics, renders
 
 Needs KiCad 10 (tools/kienv.py finds it), Inkscape (for the PNGs), and network access to
@@ -57,7 +58,7 @@ STEPS = [
     ("library", lambda: py("gen/library.py")),
     ("schematic", each("gen/project.py", "gen/schematic.py", "tools/sch_check.py", "tools/check_pinout.py")),
     ("board", each("gen/board.py", "tools/pcb_check.py")),
-    ("release", each("mfg/make_release.py")),
+    ("release", each("mfg/make_release.py", "mfg/upload_check.py")),
     ("docs", lambda: (py("tools/make_docs.py", "--pinouts"), each("tools/make_docs.py", "tools/render_3d.py")())),
 ]
 

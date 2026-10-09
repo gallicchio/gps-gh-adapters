@@ -10,6 +10,18 @@ BOARD (upload GPS_10to8_gerbers.zip)
 
 ORDER: 5 boards, 5 of them assembled.
 
+ORDER FORM (JLCPCB, as read in 2026; their form changes, so leave anything not listed at its default)
+  PCB: base material FR-4, 2 layers, dimensions from the Gerbers (28.0 x 39.2 mm), PCB qty 5,
+       single PCB (no panel), thickness 1.6 mm, color green, silkscreen white,
+       surface finish LeadFree HASL, outer copper 1 oz, via covering tented,
+       Mark on PCB / order number: Remove Mark.
+  PCB Assembly: on; PCBA type Economic; assembly side Top; PCBA qty 5;
+       Confirm Parts Placement: YES (see PLACEMENT_CHECKS.txt: some rotations are predicted).
+  Then: upload GPS_10to8_bom.csv and GPS_10to8_cpl_jlcpcb_upload.csv; every part should match its LCSC code
+       with nothing left unselected; in the placement preview check the parts PLACEMENT_CHECKS.txt lists.
+  If JLCPCB asks about parts at the board edge (the GH headers' mouths are 0.5-0.9 mm inside it):
+       they are side-entry connectors meant to sit at the edge; accept edge rails if they offer them.
+
 ASSEMBLY (JLCPCB economic PCBA, top side only)
   Upload GPS_10to8_bom.csv and GPS_10to8_cpl_jlcpcb_upload.csv: 6 placements, 5 BOM lines, 2 Extended (C2683602, C2886771).
   GPS_10to8_cpl_kicad_native.csv has KiCad's own rotations and positions, for reference: do not upload it.
@@ -22,7 +34,7 @@ COST ESTIMATE for 5 boards, 5 assembled (JLCPCB list prices, 2026; parts from th
   PCBs, 2-layer, 5                      ~$4
   assembly setup, stencil, Extended    ~$16
   assembly, 31 joints a board x 5    ~$0
-  parts for 5 boards (with JLCPCB's attrition and minimums)  $4.48
+  parts for 5 boards (with JLCPCB's attrition and minimums)  $4.44
   TOTAL before shipping and duty         ~$24  (~$4.8 an assembled board)
   (US import: JLCPCB collects duty under DDP, a flat 35% on PCBs and assembly, plus shipping.)
 

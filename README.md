@@ -95,6 +95,21 @@ own Cube advice is the 6-pin GPS2 port, with a 10-to-6 cable (the Helical has on
 the "2nd GPS" version. That route needs no adapter but loses the safety switch. The adapter keeps
 the switch and lets the GPS use GPS1, which ArduPilot already expects (SERIAL3, protocol 5).
 
+**RTK yaw (moving baseline) needs both ports**, one F9P on GPS1 and one on GPS2. With two
+Helicals on a Cube Orange:
+- **Helical A** goes to GPS1 (SERIAL3) through HOLYBRO 10 TO CUBE 8. It is the moving-baseline
+  base: `GPS1_TYPE` = 17 (`GPS_TYPE` before ArduPilot 4.6).
+- **Helical B** goes to GPS2 (SERIAL4) with its own 10-to-6 cable from the box. It is the
+  rover: `GPS2_TYPE` = 18 (`GPS_TYPE2` before 4.6).
+- Also set `GPS_AUTO_CONFIG` = 1, `GPS_AUTO_SWITCH` = 1 (not 2), and `EK3_SRC1_YAW` = 2, or
+  3 for compass fallback.
+- Set the antenna offsets as ArduPilot's "GPS for Yaw" page describes.
+
+ArduPilot carries the moving-baseline RTCM between the two units through the Cube, so no
+cable is needed between their UART2 ports. With a crossover cable there instead, set
+`GPS_DRV_OPTIONS` = 1. Both compasses work: one on each port's I2C bus.
+(https://ardupilot.org/copter/docs/common-gps-for-yaw.html)
+
 Before the first flight, `HANDBOOK.md` section 2: check with a meter that the cable is
 straight and that pin 8 is not on ground.
 
@@ -131,6 +146,8 @@ to a Pixhawk's 10-pin GPS1.
 `HANDBOOK.md` covers what to check when the boards arrive.
 
 ## Ordering (JLCPCB)
+
+`ORDER.md` is the step-by-step list for the upload.
 
 `mfg/release/GPS_10to8/` and `mfg/release/GPS_AnyToAny/` each hold one complete order:
 - the Gerber zip;

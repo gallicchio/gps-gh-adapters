@@ -188,3 +188,91 @@ new section "The case these were made for"):
 
 Which Rover is it, and which carrier board are your Cubes on (standard, ADS-B, Kore or Mini)?
 Neither changes the boards; they decide the switch setting and whether the TX/RX caveat applies.
+
+---
+
+## P4 (2026-10-09, about 14:35 PDT)
+
+> I have answered in ANSWERS.md. Take it all the way such that I can upload the board or boards.
+
+ANSWERS.md (gitignored; the answers, verbatim, against the questions in QUESTIONS.md):
+
+> 1. Quantities. Yes, go with what you assumed.
+> 2. I do want an any-to-any board. At least for debugging. Maybe not for the drone. The power,
+>    TX, and RX should work any-to-any. It would be nice is the compass worked where applicable.
+>    The other things are less important if they end up making it too complicated.
+> 3. If CLAUDE_CODE_CHAT.md is the name the other projects use, keep it.
+> 4. I have created https://github.com/gallicchio/gps-gh-adapters and git cloned gps-gh-adapters
+>    into a new subdirectory. Do whatever you need to do to move that git info into the top
+>    directory, such that the one you've been working on becomes the repo. Then you can remove
+>    the newly-empty subdirectory. You can commit, but I'll push.
+> 5. Mask colour: green (yes).
+> 6. Which "H-RTK F9P": I have mostly the "Holybro H-RTK F9P Helical" units, but one Holybro
+>    H-RTK F9P Rover Lite, probably original. If the details matter, it means you're caring too
+>    much about the safety switch and other stuff. Power, ground, TX, RX, and compass are the most
+>    important ones.
+> 7. Which carrier are the Cube Oranges on? Usually ADS-B. If you write "TX from FC", I will
+>    assume that that is the line that is driven from the flight controller and looked at by the
+>    GPS.
+
+### P4a (sent while P4's work was running)
+
+> Even though the Helical can be plugged into GPS2, to do RTK Yaw, I need one into GPS1 and one
+> into GPS2.
+
+### Response (14:35 - 14:55 PDT)
+
+**Both boards are ready to upload.** `ORDER.md` is the list. Each release folder's
+`UPLOAD_CHECK.txt` reads READY TO UPLOAD.
+
+| | folder | boards / assembled | about |
+|---|---|---|---|
+| HOLYBRO 10 TO CUBE 8 | `mfg/release/GPS_10to8/` | 5 / 5 | $24 |
+| GPS ANY-TO-ANY | `mfg/release/GPS_AnyToAny/` | 5 / 2 | $34 |
+
+- **The repository.** Your clone had no commits, so instead of copying its `.git` over this
+  one (which would have lost the history) I gave this repository its settings:
+  - the branch renamed `master` -> `main`;
+  - remote `origin` = `git@github.com:gallicchio/gps-gh-adapters.git`, with `main` tracking
+    `origin/main`, as your clone had;
+  - the empty clone removed.
+  Nothing is pushed. The first push is yours: `git push -u origin main`, then
+  `git push --tags` once you tag the order.
+- **Your priorities against the boards.** Power, ground, TX, RX and I2C (compass) are on pins 1-5
+  and ground of every port, and both boards carry them. The any-to-any joins them between
+  every pair of its six headers, so the compass works wherever both ends have I2C, which is
+  every port. Nothing about the safety switch can disturb them:
+  - its 3.3 V comes from its own regulator, through a diode, onto pin 8 only.
+  I left it in; no change to the boards.
+- **Your ADS-B carrier.** CubePilot says its connections are the standard carrier's, which is
+  what the adapter follows. The TX/RX caveat (Mini and Cube Red carrier pages) does not apply.
+  The silkscreen's "FC TX" means what you said: driven by the flight controller, read by the GPS.
+  "FC RX" is driven by the GPS. The back says it in words: "TX: FC TO GPS", "RX: GPS TO FC".
+- **RTK yaw.** Two Helicals on one Cube Orange:
+  - **A** on GPS1 through the 10-to-8 board, as the moving-baseline base: `GPS1_TYPE` = 17.
+  - **B** on GPS2 with its own 10-to-6 cable from the box, as the rover: `GPS2_TYPE` = 18.
+  - `GPS_AUTO_SWITCH` = 1 and `EK3_SRC1_YAW` = 2 or 3.
+  - ArduPilot relays the moving-baseline RTCM through the Cube, so no cable between the units'
+    UART2 ports.
+  - Each Helical's compass is on its own port's I2C bus, so the two never collide.
+  The README has the details with ArduPilot's page. The Rover Lite has only its 10-pin pigtail.
+  To put it on GPS2 you would need a 10-to-6 adapter: the any-to-any board does it (J1 to J6).
+  A small dedicated 10-to-6 board is a short job if you want one for the drone.
+- **The upload-readiness pass (new `mfg/upload_check.py`, run by `build.py`).** It reads each
+  release folder back and checks:
+  - every layer and both drill files are in the zip;
+  - the job file says 2 layers, 1.6 mm, and the right size;
+  - the outline from the Edge.Cuts Gerber;
+  - PTH and NPTH hole counts against the board (21 and 0; 85 and 4);
+  - one paste opening per SMD pad (31; 85), and the bottom paste empty;
+  - the BOM against the CPL;
+  - the hand-solder list empty;
+  - stock refreshed at 14:42 today, at least ten times every need;
+  - DRC and ERC 0;
+  - no absolute paths.
+  Its first run caught its own over-strict size check (KiCad's job file measures over the
+  outline's 0.1 mm line).
+- **FABRICATION_NOTES.txt.** It now starts with the order-form settings: green, LeadFree
+  HASL, 1.6 mm, tented vias, Remove Mark; Economic PCBA, top side; **Confirm Parts
+  Placement: yes**, because the GH headers', D1's and J7's rotations are predicted from
+  JLCPCB's drawings and have not been seen in a preview.
