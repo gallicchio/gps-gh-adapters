@@ -1618,7 +1618,7 @@
 		)
 		(uuid "7b60e919-cca7-270c-3a31-87cd708bcb46")
 	)
-	(text_box "Limits. 5 V passes straight through, at\nwhatever the GPS draws (an F9P: about 150 mA;\na GH contact is rated 1 A). Signals are 3.3 V\nlogic; the Cube's UART takes 3.3-5 V. This\nboard adds about 1 uA, the XC6206's own, plus\nthe 3.3 V it hands the GPS."
+	(text_box "Limits. 5 V passes straight through, at\nwhatever the GPS draws (a Holybro H-RTK F9P:\nabout 250 mA; a GH contact is rated 1 A).\nSignals are 3.3 V logic; the Cube's UART takes\n3.3-5 V. This board adds about 1 uA, the\nXC6206's own, plus the 3.3 V it hands the GPS."
 		(exclude_from_sim no)
 		(at 160.02 101.6 0)
 		(size 43.18 12.7)

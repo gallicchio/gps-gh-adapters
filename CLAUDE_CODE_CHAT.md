@@ -134,3 +134,57 @@ github.com/gallicchio/gps-gh-adapters.
 2. Push to github.com/gallicchio/gps-gh-adapters when you are ready (I have not).
 3. `CLAUDE_CHAT.md` or `CLAUDE_CODE_CHAT.md`?
 4. In JLCPCB's preview, look at J1/J2 (and J1-J7 on the hub) and D1. Nothing is on the back.
+
+---
+
+## P3 (2026-10-09, about 01:10 PDT)
+
+> Quantities are fine. Don't push. I'll push after I order. I want to make sure that this
+> will work for my most common case, which is a Holybro H-RTK F9P Helical and a Holybro
+> H-RTK F9P Rover, each going to a Cube Orange.
+
+### Response (01:10 - 01:30 PDT)
+
+Not pushed; nothing will be until you say. Quantities stay as they are.
+
+**Yes, the HOLYBRO 10 TO CUBE 8 board works for both, on the Cube's GPS1.** I checked it against
+Holybro's own pages and drawings for these units, which the research had already saved (README,
+new section "The case these were made for"):
+
+| | Helical (SKU12018) | Rover Lite (SKU12017) | ZED-F9P Rover (SKU12054) |
+|---|---|---|---|
+| connector | 10-pin GH header on the case; the box has 10-to-10 cables (150, 400 mm) and a 10-to-6 | 10-pin pigtail | 10-pin pigtail |
+| pins 1-5, 10 | Pixhawk standard: through the adapter as is | same | same |
+| pins 6-8 (switch, its LED, 3V3) | used: the switch and LED work from the adapter's 3.3 V | used: same | not connected: no switch; set `BRD_SAFETY_DEFLT` = 0 |
+| pin 9 (buzzer) | silent on a Cube | silent | not connected |
+| current | about 250 mA | about 250 mA | about 250 mA |
+
+- "H-RTK F9P Rover" is two products: the **Rover Lite** of the original series (with a safety
+  switch) and the newer **ZED-F9P Rover** with the RM3100 compass (no switch). The adapter
+  suits both. Only the safety-switch line in the table differs.
+- Holybro writes of the Rover Lite's 10-pin version: "Connector not compatible with
+  CubePilot". This board is the missing piece for exactly that.
+- **Current:** Holybro rates these units at about 250 mA, not the 150 mA I had assumed. The
+  board carries it easily: the 5 V path is 0.5 mm wide with two vias, about 15 mOhm, a 4 mV
+  drop; the GH contacts are rated 1 A. I corrected the number in the schematic's note and the
+  comments. The boards themselves are unchanged and the rebuilt files are identical.
+- **TX/RX:** the Helical's header and Holybro's tables say pin 2 "RX (in)", which is the same
+  wire as the Cube's pin 2 "TX". The adapter joins pin 2 to pin 2, so it is right.
+- **ArduPilot:** GPS1 is SERIAL3, protocol 5 (GPS) by default; auto-configuration handles the
+  F9P at its 115200 default. RTK corrections from the ground station go to the GPS over the
+  same UART. The compass is on GPS1's I2C. The ZED-F9P Rover's LED driver (IS31FL3195) needs
+  ArduPilot 4.4 or later.
+- **The buzzer:** the GPS's buzzer stays silent because a Cube's GPS1 has no buzzer line. On a
+  standard or ADS-B carrier, the Cube's own tones come from its USB/HMI port's buzzer output;
+  the Kore carrier has one on board. Do not join the GPS's pin 9 to that output: it is a
+  battery-voltage piezo driver, not the open-drain sink the GPS expects.
+- **One thing to know about the Helical:** it ships with a 10-to-6 cable, so on a Cube it can
+  also go straight to GPS2 with no adapter (Holybro's own advice), at the cost of the safety
+  switch.
+- **One open risk** (already in the review table): two CubePilot web pages (the Mini and Cube
+  Red carriers) print GPS1's TX and RX swapped. The standard carrier's schematic, its own page,
+  the Kore page, ArduPilot and PX4 all agree with the adapter. If yours is a Mini carrier, check
+  it on the hub's J7 before trusting the 10-to-8.
+
+Which Rover is it, and which carrier board are your Cubes on (standard, ADS-B, Kore or Mini)?
+Neither changes the boards; they decide the switch setting and whether the TX/RX caveat applies.

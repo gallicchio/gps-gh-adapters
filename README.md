@@ -74,6 +74,30 @@ Things that are easy to get wrong, and that the boards and their labels get righ
   driven from the carrier board. It is left open, and the GPS's buzzer stays silent.
 - **Cables:** use straight GH cables (pin 1 to pin 1), as Holybro and CubePilot ship them.
 
+## The case these were made for: Holybro H-RTK F9P on a Cube Orange
+
+Both Holybro H-RTK F9P units in use here go through HOLYBRO 10 TO CUBE 8 to the Cube's GPS1. The
+sources are Holybro's F9P pages (`research/PINOUT_EVIDENCE.md`, Q5).
+
+| | H-RTK F9P Helical (SKU12018) | H-RTK F9P Rover Lite (SKU12017, 10-pin) | H-RTK ZED-F9P Rover (SKU12054, 10-pin) |
+|---|---|---|---|
+| its connector | a 10-pin GH **header** on the case (5V RX TX SCL SDA KEY LED 3V3 BUZ- GND) | a 26 cm pigtail with a 10-pin GH plug | a 40 cm pigtail with a 10-pin GH plug |
+| into the adapter's J1 with | its own 10-pin to 10-pin cable (150 or 400 mm, in the box) | its pigtail | its pigtail |
+| GNSS on the UART (Cube SERIAL3), RTK corrections over it | yes | yes | yes |
+| compass on I2C | yes (IST8310) | yes (IST8310) | yes (RM3100) |
+| RGB status LED (I2C) | yes | yes | yes (IS31FL3195: ArduPilot 4.4 or later) |
+| safety switch and its LED | **yes**, from the adapter's 3.3 V on pin 8 | **yes**, the same | none fitted: set `BRD_SAFETY_DEFLT` = 0 |
+| its buzzer | silent: a Cube's GPS1 has no buzzer line | silent | none fitted |
+| 5 V current | about 250 mA (Holybro): the board's 0.5 mm tracks, two vias and the GH contacts carry over 1 A | same | same |
+
+Holybro itself says the Rover Lite's 10-pin connector is "not compatible with CubePilot". Its
+own Cube advice is the 6-pin GPS2 port, with a 10-to-6 cable (the Helical has one in the box) or
+the "2nd GPS" version. That route needs no adapter but loses the safety switch. The adapter keeps
+the switch and lets the GPS use GPS1, which ArduPilot already expects (SERIAL3, protocol 5).
+
+Before the first flight, `HANDBOOK.md` section 2: check with a meter that the cable is
+straight and that pin 8 is not on ground.
+
 ## Here3, Here3+, Here4 and other DroneCAN GPS units
 
 These are not serial GPS units: they are DroneCAN, with a 4-pin JST-GH CAN connector.

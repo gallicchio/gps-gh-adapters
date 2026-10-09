@@ -38,7 +38,7 @@ LIMITS = {
 # name, track, clearance, via dia, via drill
 CLASSES = [
     ("Default", 0.25, 0.2, 0.6, 0.3),
-    ("Power", 0.5, 0.2, 0.7, 0.35),          # +5V and GND: the GPS draws up to about 150 mA
+    ("Power", 0.5, 0.2, 0.7, 0.35),          # +5V and GND: an H-RTK F9P draws about 250 mA (Holybro)
 ]
 PATTERNS = [("Power", "GND"), ("Power", "+5V")]
 

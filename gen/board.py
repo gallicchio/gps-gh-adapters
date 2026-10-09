@@ -43,7 +43,7 @@ import silk as SK
 
 ORIGIN = (100.0, 80.0)
 SIG_W = 0.2               # signal tracks: everything is slow (UART, I2C, a switch)
-PWR_W = 0.5               # +5V and ground: the GPS's 100-200 mA, and more for the hub
+PWR_W = 0.5               # +5V and ground: an H-RTK F9P draws about 250 mA (Holybro); 0.5 mm carries over 1 A
 VIA = (0.6, 0.3)          # pad, drill: JLCPCB's standard via, no extra cost
 
 

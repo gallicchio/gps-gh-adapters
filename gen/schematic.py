@@ -208,7 +208,7 @@ def cube():
          "10-pin FC's own 3.3 V when the board is used backwards: about 3.05 V here, 3.3 V there. "
          "Load: the button's 2.2 mA into the 1.5 k, the LED's few mA.", cols=58, color=WHY)
     note(160.02, 101.6,
-         "Limits. 5 V passes straight through, at whatever the GPS draws (an F9P: about 150 mA; a GH "
+         "Limits. 5 V passes straight through, at whatever the GPS draws (a Holybro H-RTK F9P: about 250 mA; a GH "
          "contact is rated 1 A). Signals are 3.3 V logic; the Cube's UART takes 3.3-5 V. This board "
          "adds about 1 uA, the XC6206's own, plus the 3.3 V it hands the GPS.", cols=46)
     return [J1, J2]
