@@ -1,0 +1,31 @@
+GPS_10to8 rev A: FABRICATION NOTES (written 2026-10-09; design date 2026-10-09)
+
+BOARD (upload GPS_10to8_gerbers.zip)
+  28.0 x 39.2 mm, 2 layers, 1.6 mm FR-4, 1 oz copper.
+  Surface finish: lead-free HASL (nothing finer than the 1.25 mm GH pitch; a board people handle).
+  Mask green (economic PCBA), silkscreen white, both sides: the back carries the pin map and a QR code.
+  Smallest track 0.2 mm, gap 0.2 mm; vias 0.6/0.3 mm, tented.  Remove Mark / order number: 'Remove'
+  (JLCPCB adds none by default since May 2026, and the board has no JLCJLCJLCJLC marker).
+  Files: GPS_10to8-B_Cu.gbr, GPS_10to8-B_Mask.gbr, GPS_10to8-B_Paste.gbr, GPS_10to8-B_Silkscreen.gbr, GPS_10to8-Edge_Cuts.gbr, GPS_10to8-F_Cu.gbr, GPS_10to8-F_Mask.gbr, GPS_10to8-F_Paste.gbr, GPS_10to8-F_Silkscreen.gbr, GPS_10to8-NPTH-drl_map.gbr, GPS_10to8-NPTH.drl, GPS_10to8-PTH-drl_map.gbr, GPS_10to8-PTH.drl, GPS_10to8-job.gbrjob
+
+ORDER: 5 boards, 5 of them assembled.
+
+ASSEMBLY (JLCPCB economic PCBA, top side only)
+  Upload GPS_10to8_bom.csv and GPS_10to8_cpl_jlcpcb_upload.csv: 6 placements, 5 BOM lines, 2 Extended (C2683602, C2886771).
+  GPS_10to8_cpl_kicad_native.csv has KiCad's own rotations and positions, for reference: do not upload it.
+  Moved in the CPL to JLCPCB's own origin for the part, so it lands on its pads: J1 by (+0.250, -0.000) mm.
+  In the placement preview, check the parts in PLACEMENT_CHECKS.txt: 3 placements of 3 part numbers
+  whose rotation is predicted from JLCPCB's drawings, not yet seen right.  Nothing is on the back.
+  Hand soldering: none (hand_solder.csv is its header only).
+
+COST ESTIMATE for 5 boards, 5 assembled (JLCPCB list prices, 2026; parts from their live API):
+  PCBs, 2-layer, 5                      ~$4
+  assembly setup, stencil, Extended    ~$16
+  assembly, 31 joints a board x 5    ~$0
+  parts for 5 boards (with JLCPCB's attrition and minimums)  $4.48
+  TOTAL before shipping and duty         ~$24  (~$4.8 an assembled board)
+  (US import: JLCPCB collects duty under DDP, a flat 35% on PCBs and assembly, plus shipping.)
+
+Checks passed: DRC: 0 items (0 violations, 0 unconnected, 0 parity); pinout check (GPS_10to8): 18 pins, 0 problems; 2 filled zone polygons; every SMD part coded;
+every code's JLCPCB description matches its value, package and part number.
+Land patterns: FOOTPRINT_CHECK.txt (mfg/footprint_check.py: no part wants a hole; 2 note(s) to read).

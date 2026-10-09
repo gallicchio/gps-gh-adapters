@@ -2324,6 +2324,18 @@
 			(justify left)
 		)
 	)
+	(gr_text "U1 XC6206"
+		(at 113.3 102.7 0)
+		(layer "F.SilkS")
+		(uuid "f974421d-92a0-4269-a386-01f899544be9")
+		(effects
+			(font
+				(size 0.8 0.62)
+				(thickness 0.15)
+			)
+			(justify left)
+		)
+	)
 	(gr_text "github.com/gallicchio/gps-gh-adapters"
 		(at 114 118.1 0)
 		(layer "F.SilkS")
@@ -2386,17 +2398,6 @@
 		(at 111.4 107.15 0)
 		(layer "F.SilkS")
 		(uuid "e9e44f9c-0ac9-4f24-829c-7a400f58f565")
-		(effects
-			(font
-				(size 0.8 0.7)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "U1"
-		(at 114.45 102.7 0)
-		(layer "F.SilkS")
-		(uuid "f974421d-92a0-4269-a386-01f899544be9")
 		(effects
 			(font
 				(size 0.8 0.7)
@@ -2667,10 +2668,22 @@
 			(justify right)
 		)
 	)
+	(gr_text "5V: 1 A A CONTACT. LOGIC: 3.3V"
+		(at 114 84.75 0)
+		(layer "B.SilkS")
+		(uuid "4295bcb6-a5ed-42c7-bad4-5688e971e4e8")
+		(effects
+			(font
+				(size 0.8 0.6)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
 	(gr_text "HOLYBRO NAMES PIN 2 RX, PIN 3 TX:"
 		(at 115 101.3 0)
 		(layer "B.SilkS")
-		(uuid "31381802-b04b-497e-96a2-ef0555f1702b")
+		(uuid "aab4e58d-e6e6-4d8d-a72e-ab197374ac1b")
 		(effects
 			(font
 				(size 0.8 0.6)
@@ -2682,7 +2695,7 @@
 	(gr_text "THE GPS'S VIEW OF THE SAME WIRES."
 		(at 115 102.68 0)
 		(layer "B.SilkS")
-		(uuid "aab4e58d-e6e6-4d8d-a72e-ab197374ac1b")
+		(uuid "971660f7-b4eb-457e-b025-9f091e8ea274")
 		(effects
 			(font
 				(size 0.8 0.6)
@@ -2694,7 +2707,7 @@
 	(gr_text "8 GND"
 		(at 127.2 89.85 0)
 		(layer "B.SilkS")
-		(uuid "573bb6fd-df40-48df-9db0-5eafc39e673c")
+		(uuid "c451ace8-6846-4fba-b08b-4488677bf892")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2706,7 +2719,7 @@
 	(gr_text "7 SAFETY LED"
 		(at 127.2 91.1 0)
 		(layer "B.SilkS")
-		(uuid "2a7dd6e4-35d2-4866-b95c-ed57e83b7116")
+		(uuid "573bb6fd-df40-48df-9db0-5eafc39e673c")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2718,7 +2731,7 @@
 	(gr_text "6 SAFETY SW"
 		(at 127.2 92.35 0)
 		(layer "B.SilkS")
-		(uuid "bba5f24e-ad16-49e2-b90c-8fa987e30d57")
+		(uuid "2a7dd6e4-35d2-4866-b95c-ed57e83b7116")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2730,7 +2743,7 @@
 	(gr_text "5 I2C SDA"
 		(at 127.2 93.6 0)
 		(layer "B.SilkS")
-		(uuid "3b005156-d326-42e8-8295-d62f28ad7f34")
+		(uuid "bba5f24e-ad16-49e2-b90c-8fa987e30d57")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2742,7 +2755,7 @@
 	(gr_text "4 I2C SCL"
 		(at 127.2 94.85 0)
 		(layer "B.SilkS")
-		(uuid "79e44e4f-7cdc-451e-82f6-b0367aac5808")
+		(uuid "3b005156-d326-42e8-8295-d62f28ad7f34")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2754,7 +2767,7 @@
 	(gr_text "3 RX: GPS TO FC"
 		(at 127.2 96.1 0)
 		(layer "B.SilkS")
-		(uuid "8563df2b-34a9-4e72-8325-8979feea4c2f")
+		(uuid "79e44e4f-7cdc-451e-82f6-b0367aac5808")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2766,7 +2779,7 @@
 	(gr_text "2 TX: FC TO GPS"
 		(at 127.2 97.35 0)
 		(layer "B.SilkS")
-		(uuid "87ea7a8b-43ca-400c-b067-90d2e58d29ae")
+		(uuid "8563df2b-34a9-4e72-8325-8979feea4c2f")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2778,7 +2791,7 @@
 	(gr_text "1 +5V"
 		(at 127.2 98.6 0)
 		(layer "B.SilkS")
-		(uuid "b5d206ed-13f1-467e-99fe-0e51fbec28a1")
+		(uuid "87ea7a8b-43ca-400c-b067-90d2e58d29ae")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2790,7 +2803,7 @@
 	(gr_text "1 +5V"
 		(at 100.8 87.975 0)
 		(layer "B.SilkS")
-		(uuid "4295bcb6-a5ed-42c7-bad4-5688e971e4e8")
+		(uuid "f97fbcbc-0781-4c89-8547-c223256dc9a1")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2802,7 +2815,7 @@
 	(gr_text "2 TX: FC TO GPS"
 		(at 100.8 89.225 0)
 		(layer "B.SilkS")
-		(uuid "f97fbcbc-0781-4c89-8547-c223256dc9a1")
+		(uuid "fb4c3862-7392-45ec-8e85-94568e307727")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2814,7 +2827,7 @@
 	(gr_text "3 RX: GPS TO FC"
 		(at 100.8 90.475 0)
 		(layer "B.SilkS")
-		(uuid "fb4c3862-7392-45ec-8e85-94568e307727")
+		(uuid "cc20ea49-69a1-41f6-b86d-127f44e48843")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2826,7 +2839,7 @@
 	(gr_text "4 I2C SCL"
 		(at 100.8 91.725 0)
 		(layer "B.SilkS")
-		(uuid "cc20ea49-69a1-41f6-b86d-127f44e48843")
+		(uuid "86ac20f7-d349-4621-8aaf-b3d001f2aa41")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2838,7 +2851,7 @@
 	(gr_text "5 I2C SDA"
 		(at 100.8 92.975 0)
 		(layer "B.SilkS")
-		(uuid "86ac20f7-d349-4621-8aaf-b3d001f2aa41")
+		(uuid "862f668d-b5a8-47ff-8b91-323f5de5975b")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2850,7 +2863,7 @@
 	(gr_text "6 SAFETY SW"
 		(at 100.8 94.225 0)
 		(layer "B.SilkS")
-		(uuid "862f668d-b5a8-47ff-8b91-323f5de5975b")
+		(uuid "6d9eacc9-05d9-4ff7-b4d9-3725e92adecf")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2862,7 +2875,7 @@
 	(gr_text "7 SAFETY LED"
 		(at 100.8 95.475 0)
 		(layer "B.SilkS")
-		(uuid "6d9eacc9-05d9-4ff7-b4d9-3725e92adecf")
+		(uuid "9773ec91-b14e-4f47-8338-c1cac1a66b37")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2874,7 +2887,7 @@
 	(gr_text "8 3V3 MADE HERE"
 		(at 100.8 96.725 0)
 		(layer "B.SilkS")
-		(uuid "9773ec91-b14e-4f47-8338-c1cac1a66b37")
+		(uuid "427e99d0-b7d4-441d-a88e-e9dbf11d5e3e")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2886,7 +2899,7 @@
 	(gr_text "9 BUZZER- OPEN"
 		(at 100.8 97.975 0)
 		(layer "B.SilkS")
-		(uuid "427e99d0-b7d4-441d-a88e-e9dbf11d5e3e")
+		(uuid "f395ebda-3859-49b7-b749-e00058dae3ae")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2898,7 +2911,7 @@
 	(gr_text "10 GND"
 		(at 100.8 99.225 0)
 		(layer "B.SilkS")
-		(uuid "f395ebda-3859-49b7-b749-e00058dae3ae")
+		(uuid "b5d206ed-13f1-467e-99fe-0e51fbec28a1")
 		(effects
 			(font
 				(size 0.8 0.62)
@@ -2910,7 +2923,7 @@
 	(gr_text "10-PIN GPS →"
 		(at 106 86 0)
 		(layer "B.SilkS")
-		(uuid "c451ace8-6846-4fba-b08b-4488677bf892")
+		(uuid "28d8ce12-e425-48e8-b3f7-752d90f014b1")
 		(effects
 			(font
 				(size 0.8 0.65)
@@ -2922,7 +2935,7 @@
 	(gr_text "rev A  2026-10-09"
 		(at 109 111.74 0)
 		(layer "B.SilkS")
-		(uuid "aeaf5ca7-270e-4cc7-901d-3abcd8594b1b")
+		(uuid "7db63188-56d6-4107-a9e6-0866f38aa3df")
 		(effects
 			(font
 				(size 0.8 0.65)
@@ -2934,7 +2947,7 @@
 	(gr_text "Jason Gallicchio"
 		(at 109 113.16 0)
 		(layer "B.SilkS")
-		(uuid "7db63188-56d6-4107-a9e6-0866f38aa3df")
+		(uuid "b2e5c8fb-96fc-4096-9605-266f5d21681a")
 		(effects
 			(font
 				(size 0.8 0.65)
@@ -2946,7 +2959,7 @@
 	(gr_text "and Claude"
 		(at 109 114.58 0)
 		(layer "B.SilkS")
-		(uuid "b2e5c8fb-96fc-4096-9605-266f5d21681a")
+		(uuid "c1badc31-c5be-4407-b411-304d6ce4101d")
 		(effects
 			(font
 				(size 0.8 0.65)
@@ -2958,7 +2971,7 @@
 	(gr_text "CERN-OHL-P-2.0"
 		(at 109 116 0)
 		(layer "B.SilkS")
-		(uuid "c1badc31-c5be-4407-b411-304d6ce4101d")
+		(uuid "8926fcec-2f16-4b48-8b2e-97c1c3568aaf")
 		(effects
 			(font
 				(size 0.8 0.65)
@@ -2982,7 +2995,7 @@
 	(gr_text "← CUBE GPS1"
 		(at 123 86 0)
 		(layer "B.SilkS")
-		(uuid "28d8ce12-e425-48e8-b3f7-752d90f014b1")
+		(uuid "31381802-b04b-497e-96a2-ef0555f1702b")
 		(effects
 			(font
 				(size 0.8 0.65)
@@ -2994,7 +3007,7 @@
 	(gr_text "github.com/gallicchio/"
 		(at 109 108.9 0)
 		(layer "B.SilkS")
-		(uuid "78820efd-eaca-4457-875d-599aff2a10e4")
+		(uuid "8392eeed-ebbf-4992-9b98-9172c075e7d4")
 		(effects
 			(font
 				(size 0.85 0.65)
@@ -3006,7 +3019,7 @@
 	(gr_text "gps-gh-adapters"
 		(at 109 110.32 0)
 		(layer "B.SilkS")
-		(uuid "8392eeed-ebbf-4992-9b98-9172c075e7d4")
+		(uuid "aeaf5ca7-270e-4cc7-901d-3abcd8594b1b")
 		(effects
 			(font
 				(size 0.85 0.65)
@@ -3038,7 +3051,7 @@
 		(hide yes)
 		(knockout yes)
 		(margins 0.4 0.4)
-		(uuid "971660f7-b4eb-457e-b025-9f091e8ea274")
+		(uuid "10f467e3-ca33-40ee-a5bf-b7902fb4e4a5")
 	)
 	(segment
 		(start 113.3125 105.95)

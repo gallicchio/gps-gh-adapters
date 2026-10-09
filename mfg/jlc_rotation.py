@@ -18,7 +18,8 @@ TWO INDEPENDENT THINGS, APPLIED IN THIS ORDER:
 Order matters and is not arbitrary -- see BOTTOM_FLIP.  Getting it backwards
 moves parts that are known good.
 
-(Copied into GPiBridge from the ECP5-2ADC-2DAC and Icepi Zero boards, where
+(Copied into gps-gh-adapters from GPiBridge, which copied it from the ECP5-2ADC-2DAC
+and Icepi Zero boards, where
 every reading in JLC_ROTATION was made.  GPiBridge's corrections are in
 JLC_ROTATION_BY_PART: predicted from JLCPCB's own drawings, then read in the
 preview of GPiBridge rev A on 2026-10-06, all eleven right.)
@@ -160,6 +161,21 @@ JLC_ROTATION_BY_PART = {
                               "reverse it"),
     "C2297": (0, "read", "green LED, D2: as D1"),
     "C84256": (0, "read", "red LED, D3: cathode mark and pad 1 on the left in both drawings"),
+    # gps-gh-adapters (2026-10-09): predicted from JLCPCB's own land drawings (the EasyEDA
+    # record's png, build/jlc_pngs/), not yet seen in a preview
+    "C8598": (0, "predicted", "B5819W in SOD-123: JLCPCB's drawing has the cathode (-) on the left, "
+                              "where KiCad's pad 1 (K) is at 0"),
+    "C2683602": (0, "predicted", "JST SM10B-GHS-TB: their signal pads along the top with the pin-1 dot "
+                                 "at the left, the mounting pads at the bottom (the mating face), as "
+                                 "KiCad's at 0; a half turn would put the mounting pads where no copper is"),
+    "C2886771": (0, "predicted", "JUSHUO GH125-S08DCA-00: as the SM10B"),
+    "C2886769": (0, "predicted", "JUSHUO GH125-S06DCA-00: as the SM10B"),
+    "C492427": (270, "predicted", "PZ254V-12-20P 2x10 header: JLCPCB draws it lying along x, pin 1 "
+                                  "bottom left, KiCad standing along y with pin 1 top left; the family's "
+                                  "+270 (ECP5 build 34, -12-18P C492426), and footprint_check's fit by "
+                                  "pin number is printed beside it in PLACEMENT_CHECKS.txt"),
+    "C21190": (0, "na", "1 k 0603 resistor: two pads"),
+    "C4190": (0, "na", "2.2 k 0603 resistor: two pads"),
 }
 
 # BOTTOM-SIDE PLACEMENTS ARE MIRRORED: rot -> 180 - rot, and it is CONFIRMED.

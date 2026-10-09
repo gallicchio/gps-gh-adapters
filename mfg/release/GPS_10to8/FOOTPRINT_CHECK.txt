@@ -1,0 +1,24 @@
+FOOTPRINT vs ORDERED PART -- does the part fit the copper?
+=========================================================
+
+board  ../hardware/GPS_10to8/GPS_10to8.kicad_pcb
+BOM    release/GPS_10to8/GPS_10to8_bom.csv
+run    2026-10-09T00:53:07-07:00
+6 footprint(s) placed, 21 drill(s) on the board
+
+  ok C15849      C_0603_1608Metric                            C0603              2 placement(s)
+  !! C2683602    JST_GH_SM10B-GHS-TB_1x10-1MP_P1.25mm_Horizon CONN-SMD_SM10B-GHS 1 placement(s)
+       datum their origin sits at (+0.000, -0.250) mm in our footprint; the JLCPCB CPL is moved there
+  ok C2886771    JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizon CONN-SMD_8P-P1.25_ 1 placement(s)
+  !! C5446       SOT-23                                       SOT-23-3_L2.9-W1.6 1 placement(s)
+       land  worst pad-centre miss 0.396 mm (pad 3) at 180 deg, 3 pad(s) matched by name
+  ok C8598       D_SOD-123                                    SOD-123_L2.7-W1.6- 1 placement(s)
+
+worth a look: datum x1, land x1
+  land  a pad centre out by less than half a millimetre
+  datum the two libraries measure from different zeroes, and
+        JLCPCB places THEIR zero where the CPL says: the JLCPCB
+        CPL is moved by it (make_release.py), the native one not
+  names the pads line up but the pin NUMBERS disagree
+
+every ordered part fits the footprint it is going on.

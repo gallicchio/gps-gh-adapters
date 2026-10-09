@@ -1,0 +1,32 @@
+GPS_10to8 rev A: PLACEMENT CHECKS for JLCPCB's preview
+
+MOVED in GPS_10to8_cpl_jlcpcb_upload.csv to where JLCPCB's library puts the part's origin
+(their drawing's zero is not KiCad's; FOOTPRINT_CHECK.txt's 'datum').  In the preview each
+should sit squarely on its pads.
+
+  J1     C2683602   JST_GH_SM10B-GHS-TB_1x10-1MP_P1.25mm_Horizontal    moved (+0.250, -0.000) mm (x right, y up)
+
+The CPL's rotations are KiCad's plus mfg/jlc_rotation.py's corrections.  Any part listed
+below has not yet been seen right in a preview: its correction is PREDICTED from JLCPCB's
+own drawing of the part, by pin number or by polarity mark.  In the preview, check each one's
+pin 1 or polarity mark (JLCPCB's purple dot) against the board, and put what you see into
+jlc_rotation.py.
+
+Not yet seen right in a preview:
+  D1             B5819W       C8598      D_SOD-123
+      correction 0 (predicted): B5819W in SOD-123: JLCPCB's drawing has the cathode (-) on the left, where KiCad's pad 1 (K) is at 0
+      JLCPCB's drawing lies on ours turned 0 (by name, 2 pads, worst 0.05 mm): agrees
+      look for: D1's cathode band toward J1's pin 8 trace (the cube board: left; the hub: down)
+  J1             10-PIN GPS P C2683602   JST_GH_SM10B-GHS-TB_1x10-1MP_P1.25mm_Horizontal
+      correction 0 (predicted): JST SM10B-GHS-TB: their signal pads along the top with the pin-1 dot at the left, the mounting pads at the bottom (the mating face), as KiCad's at 0; a half turn would put the mounting pads where no copper is
+      JLCPCB's drawing lies on ours turned 0 (by name, 10 pads, worst 0.00 mm): agrees
+      look for: the opening at the board edge, the 10 signal pins inboard; pin 1 (JLCPCB's dot) at the TOP of the left-edge header, the BOTTOM of a right-edge one
+  J2             8-PIN CUBE G C2886771   JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal_JUSHUO
+      correction 0 (predicted): JUSHUO GH125-S08DCA-00: as the SM10B
+      JLCPCB's drawing lies on ours turned 0 (by name, 8 pads, worst 0.00 mm): agrees
+      look for: as the 10-pin: opening at the edge, dot at pin 1
+
+Read right in a preview already (on GPiBridge and earlier boards): U1
+No orientation to get wrong (two pads, or symmetric): C_0603_1608Metric
+
+BACK SIDE: nothing is placed on the back of this board; its silkscreen only.

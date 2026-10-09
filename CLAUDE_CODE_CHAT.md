@@ -37,11 +37,100 @@ range of the work (CLAUDE_PCB.md section 1).
 > over again to bodge together some strange cable that's actually a surface-mount GH
 > receptacle on one side.
 
-### Response to P1 and P2 (in progress, 23:38 PDT -)
+### Response to P1 and P2 (2026-10-08 23:38 PDT - 2026-10-09 01:05 PDT)
+
+Two boards, rev A. Both are designed and checked, with JLCPCB releases ready to upload.
+Nothing has been ordered, pushed or shared. The repository is
+`~/mudd/pcbs/gps-gh-adapters` (its own git repository, committed as I went), to become
+github.com/gallicchio/gps-gh-adapters.
 
 - This file is the chat log. It is called `CLAUDE_CODE_CHAT.md`, the name GPiBridge,
   OWLternating Current and the OpticsPCBs boards use; say if you want `CLAUDE_CHAT.md`.
 - Licence: CERN-OHL-P-2.0 for the hardware, MIT for the scripts (`LICENSE`,
   `LICENSE-HARDWARE.txt`), as GPiBridge.
-- The URL goes on both boards, and every pin of every connector gets its own label.
+- The URL is on the front of both boards (0.8 mm text) and on the back, with a QR code.
+  Every pin of every connector has its own label beside it on the front. The back repeats
+  them with pin numbers and longer names.
 
+#### What I found first (research/PINOUT_EVIDENCE.md quotes every source)
+
+| question | answer | source |
+|---|---|---|
+| Cube Orange GPS1 | **8-pin** GH: 5V, TX, RX, SCL, SDA, SAFETY, SAFETY-LED, GND. **No 3.3 V pin.** GPS2 is 6-pin | Cube carrier REV C schematic, P107/P109 |
+| Holybro 10-pin | Pixhawk DS-009 "GPS + safety": 5V, TX, RX, SCL, SDA, SW, LED, **VDD_3V3**, BUZZER-, GND | DS-009; Holybro tables |
+| 6-pin | DS-009 "basic GPS": pins 1-5, GND | DS-009 |
+| TX/RX naming | Pixhawk, Cube and ArduPilot name pin 2 the FC's TX; **Holybro names the same pin "RX (in)"**, from the GPS's side. Same wire | DS-009; Holybro |
+| safety button | pressed = pulled **up to 3.3 V** (1.5 k pull-down in the Cube; ArduPilot IOMCU `PULLDOWN`). CubePilot's own table ("shorted to GND") is wrong | Cube Orange FMU schematic; ArduPilot hwdef |
+| what pin 8 powers | the GPS's switch, its LED and its I2C LED-driver chip | DS-010 reference schematic |
+| Here3, Here3+, Here4 | **DroneCAN only, 4-pin CAN.** No adapter needed: any straight 4-pin GH cable to CAN1/CAN2, same on Holybro and Cube | CubePilot manuals |
+| your premise "lose I2C" | you lose nothing on I2C: pins 4-5 are on all three ports. Going to 8-pin loses only VDD_3V3 (which I put back) and the buzzer; going to 6-pin also loses the switch and LED | the tables above |
+
+#### The two boards
+
+| | HOLYBRO 10 TO CUBE 8 | GPS ANY-TO-ANY |
+|---|---|---|
+| headers | J1 10-pin (genuine JST SM10B), J2 8-pin (JUSHUO GH125) | 10/8/6-pin a side; 2x10 2.54 mm J7 |
+| wiring | pins 1-7 straight; 10-pin GND (10) to 8-pin GND (8); BUZZER- open | every pin to its signal's bus line |
+| extra | XC6206 3.3 V + B5819W into J1 pin 8 | the same; 5V, 3V3, TX, RX lamps |
+| size | 28 x 39.2 mm, 2 layers | 44 x 93 mm, 2 layers, 4 M3 holes |
+| JLCPCB | 6 placements, 2 Extended; 5 boards, 5 assembled, ~$24 | 19 placements, 4 Extended; 5 boards, 2 assembled, ~$35 |
+| checks | ERC 0, DRC 0 (every severity, parity), pinout 18/18, silkscreen 0 | ERC 0, DRC 0, pinout 58/58, silkscreen 0 |
+
+![10 to 8](docs/images/GPS_10to8_3d_iso.png)
+
+| front | back |
+|---|---|
+| ![](docs/images/GPS_10to8_pcb_front.png) | ![](docs/images/GPS_10to8_pcb_back.png) |
+
+![any to any](docs/images/GPS_AnyToAny_3d_iso.png)
+
+| front | back |
+|---|---|
+| ![](docs/images/GPS_AnyToAny_pcb_front.png) | ![](docs/images/GPS_AnyToAny_pcb_back.png) |
+
+#### Decisions, with the trade-off
+
+| decision | why | cost |
+|---|---|---|
+| put 3.3 V on the 10-pin's pin 8 (XC6206 + Schottky) | without it, a Holybro GPS's safety switch, its LED and its LED-driver chip are dead on a Cube, and an unpowered chip sits on the I2C bus. The Schottky keeps the regulator off a 10-pin FC's own 3.3 V, so the board also works backwards | 4 Basic parts, about $0.20 a board; pin 8 gets ~3.05 V, not 3.3 |
+| JUSHUO GH clones for 8 and 6 pins | JST's own SM08B is out of stock at JLCPCB (0), its SM06B nearly (118). Signal pads identical to JST's; the mounting pads were 0.3 mm off, so I stretched ours to take either part | a clone, not JST; the 10-pin is genuine JST |
+| side-entry headers at opposite edges | the dongle lies in line with the cables | the order reversal: two vias a net (below) |
+| copper planned by hand, no router | two headers on one side always meet in reverse order. Each net goes down its own column on the bottom layer. The second header's rows sit half a pitch off the first's, so every crossing clears by 0.225 mm. SDA, the middle pin, needs no via | none |
+| passive TX/RX lamps on the hub, not a 74LVC2G14 | the gate's VCC pin sits between its outputs, so its supply had no way out through the bus columns. An R + LED from 3.3 V into the line lights while the line is low | ~1 mA load on a line, only while it is low |
+| J7's signals on its even pins | turned so the signal row faces the bus, the footprint puts pin 2 on the left, so the signals read 5V, TX ... GND left to right over a ground row | pin 1 of J7 is a ground pin |
+| board sizes | room for every label, a notes band, and a via-free band for the QR code on the back | bigger than strictly needed |
+
+#### Self-critical review: the likeliest reasons a board would not work
+
+| risk | how likely | what mitigates it |
+|---|---|---|
+| a **reversed GH cable** (pin 1 to pin N) puts 5 V on ground and reverse-powers the GPS | the biggest real-world risk | "GH CABLES: STRAIGHT, PIN 1 TO PIN 1" on the board; `HANDBOOK.md` meter check before power |
+| JLCPCB places a GH header turned round | low | rotation 0 predicted from their own drawings (pads, mounting pads, pin-1 dot all agree); `PLACEMENT_CHECKS.txt` says what to look for in the preview |
+| the JUSHUO 8-pin's latch does not grip a Holybro/CubePilot plug well | low | GH-compatible part, widely used; genuine JST would cost a re-spin when JLCPCB has it |
+| TX/RX swapped on your carrier board | very low for the standard carrier | the wiring follows the REV C schematic and DS-009. Two CubePilot web pages (Mini, Cube Red carriers) show TX/RX swapped in their tables; the hub's J7 lets a logic analyser settle it in a minute |
+| D1 placed backwards | low | only the 3.3 V on pin 8 would go missing (the switch); nothing is damaged |
+| a GPS's TX too weak for the hub's lamp | very low | 1 mA while low; a 1 k series resistor in a GPS still leaves a valid low (~0.55 V) |
+| a USB-serial cable's 5 V on J7 fighting the FC's 5 V | user error | "UNPLUG THE FLIGHT CONTROLLER FIRST" on the board and in the README |
+
+#### Also done
+- `build.py` makes everything in 43 s, deterministically (rebuilds are byte-identical,
+  Gerber zips included).
+- `tools/check_pinout.py` checks every port pin in each netlist against `gen/pinout.py`,
+  and the release refuses to run if it fails.
+- `docs/PINOUTS.md` is generated from the pin tables, with drawings of each header and plug.
+- `HANDBOOK.md` covers checks on arrival; `DESIGN_REVIEW_PROMPT.md` is a brief for outside
+  reviewers.
+- The lessons are added to `~/OpticsPCBs/CLAUDE_PCB.md`, uncommitted (shared repository):
+  - same-side headers reverse order;
+  - knockout QR codes;
+  - the text-stroke clamp;
+  - JLCPCB's GH stock;
+  - vendor tables against schematics;
+  - deterministic Gerbers;
+  - open source by default.
+
+#### For you to decide (also in the gitignored `QUESTIONS.md`)
+1. Quantities: as above, or more of the 10-to-8?
+2. Push to github.com/gallicchio/gps-gh-adapters when you are ready (I have not).
+3. `CLAUDE_CHAT.md` or `CLAUDE_CODE_CHAT.md`?
+4. In JLCPCB's preview, look at J1/J2 (and J1-J7 on the hub) and D1. Nothing is on the back.

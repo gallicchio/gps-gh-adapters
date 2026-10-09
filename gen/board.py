@@ -457,7 +457,7 @@ def layout_cube(comps, nets):
     bx0, by0, bx1, by1 = xd - 3.1, 21.95, xc1 + 2.4, 27.95
     S.line([(bx0, by0), (bx1, by0), (bx1, by1), (bx0, by1), (bx0, by0)], what="regulator box")
     S.label("3.3V FOR PIN 8", bx0 + 0.45, by0 + 0.75, h=0.8, w=0.62, justify="left", what="regulator title")
-    S.label("U1", xu + 0.2, yr - 2.3, h=0.8, w=0.7)
+    S.label("U1 XC6206", xu - 0.95, yr - 2.3, h=0.8, w=0.62, justify="left")
     S.label("D1", xd, yo - 1.68, h=0.8, w=0.7)
     S.label("C2", xc2, yo + 1.2, h=0.8, w=0.7)
     S.label("C1", xc1, yr + 1.25, h=0.8, w=0.7)
@@ -475,6 +475,7 @@ def layout_cube(comps, nets):
     # ---- silkscreen, back (mirrored: it reads right from the back) ----
     S.label("HOLYBRO 10 TO CUBE 8", W / 2, 1.9, h=1.1, w=0.95, stroke=0.2, bottom=True)
     S.label("JST-GH GPS PORT ADAPTER", W / 2, 3.5, h=0.8, w=0.65, bottom=True)
+    S.label("5V: 1 A A CONTACT. LOGIC: 3.3V", W / 2, 4.75, h=0.8, w=0.6, bottom=True)
     long1 = {"5V": "+5V", "TX": "TX: FC TO GPS", "RX": "RX: GPS TO FC", "SCL": "I2C SCL", "SDA": "I2C SDA",
              "SW": "SAFETY SW", "LED": "SAFETY LED", "3V3": "3V3 MADE HERE", "BZ": "BUZZER- OPEN",
              "GND": "GND"}
@@ -633,7 +634,7 @@ def layout_any(comps, nets):
     bd.track("VDD_3V3", [d1k, (d1k[0], y3), (col["3V3"], y3)], 0.3)
     bd.via("VDD_3V3", col["3V3"], y3)
     # stitching
-    for x, y in ((6.0, 63.5), (6.0, 70.0), (38.0, 72.0), (21.5, 5.5), (7.6, 91.6), (36.4, 91.6), (40.0, 79.5)):
+    for x, y in ((6.0, 63.5), (6.0, 70.0), (38.0, 72.0), (21.5, 8.2), (7.6, 91.6), (36.4, 91.6), (40.0, 79.5)):
         bd.via("GND", x, y)
     for x, y in ((1.8, 62.5), (W - 1.8, 72.0), (W / 2, H - 1.7)):
         bd.fiducial(x, y)
@@ -667,7 +668,7 @@ def layout_any(comps, nets):
         S.label("GND", x0 + 2.54 * i_, y7 + 2.54 + 2.25, h=0.8, w=0.6)
     # the regulator's block
     S.label("3.3V FOR PIN 8", 37.6, 62.65, h=0.8, w=0.62)
-    S.label("U1", 36.0, 68.55, h=0.8, w=0.7)
+    S.label("U1 XC6206", 35.4, 69.3, h=0.8, w=0.6, justify="left")
     S.label("C1", 33.55, yu + 0.775, h=0.8, w=0.7, justify="right")
     S.label("D1", 41.2, 70.6, h=0.8, w=0.7, justify="right")
     # notes in the bottom band, between the holes
@@ -683,6 +684,7 @@ def layout_any(comps, nets):
     # ---- back (mirrored) ----
     S.label("GPS ANY-TO-ANY", W / 2, 2.2, h=1.3, w=1.1, stroke=0.2, bottom=True)
     S.label("JST-GH GPS PORT ADAPTER AND DEBUGGER", W / 2, 4.3, h=0.8, w=0.62, bottom=True)
+    S.label("5V: 1 A A CONTACT. LOGIC: 3.3V. J7: 2.54 MM", W / 2, 5.65, h=0.8, w=0.6, bottom=True)
     S.label("GPS SIDE →", 0.9, 7.6, h=0.9, w=0.8, justify="right", bottom=True)
     S.label("← FC SIDE", W - 0.9, 7.6, h=0.9, w=0.8, justify="left", bottom=True)
     long1 = {"5V": "+5V", "TX": "TX: FC TO GPS", "RX": "RX: GPS TO FC", "SCL": "I2C SCL", "SDA": "I2C SDA",
@@ -709,6 +711,11 @@ def main():
     for m in S.problems:
         print("   SILK:", m)
     bd.b.Save(BI.PCB)
+    # the board's own numbers, for the release and the documents
+    os.makedirs(BI.CHECKS, exist_ok=True)
+    json.dump({"name": BI.NAME, "w": bd.W, "h": bd.H, "layers": 2, "thickness": 1.6, "tracks": bd.n_tracks,
+               "vias": bd.n_vias, "fiducials": bd.fids, "footprints": sorted(bd.fps)},
+              open(os.path.join(BI.CHECKS, "board.json"), "w"), indent=1)
     import project
     project.write()        # pcbnew's Save rewrote the project file with its defaults
     print("board: %d footprints, %d tracks, %d vias, %d filled pour polygons, %d silkscreen problems -> %s"
