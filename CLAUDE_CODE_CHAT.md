@@ -220,7 +220,7 @@ ANSWERS.md (gitignored; the answers, verbatim, against the questions in QUESTION
 > Even though the Helical can be plugged into GPS2, to do RTK Yaw, I need one into GPS1 and one
 > into GPS2.
 
-### Response (14:35 - 14:55 PDT)
+### Response (14:35 - 14:47 PDT)
 
 **Both boards are ready to upload.** `ORDER.md` is the list. Each release folder's
 `UPLOAD_CHECK.txt` reads READY TO UPLOAD.
