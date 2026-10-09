@@ -137,13 +137,13 @@ github.com/gallicchio/gps-gh-adapters.
 
 ---
 
-## P3 (2026-10-09, about 01:10 PDT)
+## P3 (2026-10-09, about 02:25 PDT)
 
 > Quantities are fine. Don't push. I'll push after I order. I want to make sure that this
 > will work for my most common case, which is a Holybro H-RTK F9P Helical and a Holybro
 > H-RTK F9P Rover, each going to a Cube Orange.
 
-### Response (01:10 - 01:30 PDT)
+### Response (02:25 - 02:38 PDT)
 
 Not pushed; nothing will be until you say. Quantities stay as they are.
 
