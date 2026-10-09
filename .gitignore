@@ -1,0 +1,28 @@
+# Scratch space for ./build.py.  Everything else the build makes (hardware/,
+# mfg/release/, docs/images/) is committed, so the design can be reviewed and
+# ordered without building it; `./build.py --clean` removes it.
+build/
+
+# Copyrighted reference material (vendor manuals, datasheets, standards),
+# fetched locally and never committed.  research/ holds our notes about them.
+datasheets/
+
+# KiCad writes these while a project is open.
+*.kicad_prl
+fp-info-cache
+*-backups/
+~*.lck
+*.lck
+
+# JLCPCB's parts data and EasyEDA's land patterns, cached by tools/jlc_api.py and
+# mfg/footprint_check.py: theirs, not ours to publish, and fetched again when stale.
+tools/jlc_cache.json
+mfg/jlc_footprint_cache.json
+
+# Python.
+__pycache__/
+*.py[cod]
+
+# Questions and answers between Jason and Claude, while working.
+QUESTIONS.md
+ANSWERS.md

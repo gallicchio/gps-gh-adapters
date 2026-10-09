@@ -1,0 +1,984 @@
+(export
+	(version "E")
+	(design
+		(source "../GPS_10to8.kicad_sch")
+		(date "2026-10-09T00:06:08")
+		(tool "Eeschema 10.0.6")
+		(textvar
+			(name "DATE") "2026-10-09")
+		(textvar
+			(name "REV") "A")
+		(textvar
+			(name "URL") "github.com/gallicchio/gps-gh-adapters")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "HOLYBRO 10 TO CUBE 8: JST-GH GPS port adapter")
+				(company "by Jason Gallicchio and Claude  --  https://github.com/gallicchio/gps-gh-adapters")
+				(rev "A")
+				(date "2026-10-09")
+				(source "GPS_10to8.kicad_sch")
+				(comment
+					(number "1")
+					(value "Made by gen/schematic.py from gen/pinout.py and gen/parts.py: edit those")
+				)
+				(comment
+					(number "2")
+					(value "Hardware CERN-OHL-P-2.0, software MIT (LICENSE)")
+				)
+				(comment
+					(number "3")
+					(value "Pin tables and their sources: research/PINOUT_EVIDENCE.md")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "1uF")
+			(footprint "GPSAdapters:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C15849")
+				(field
+					(name "MPN") "CL10A105KB8NNNC")
+				(field
+					(name "Footprint") "GPSAdapters:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "GPSAdapters")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C15849")
+			)
+			(property
+				(name "MPN")
+				(value "CL10A105KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "GPS_10to8")
+			)
+			(property
+				(name "Sheetfile")
+				(value "GPS_10to8.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9992ded5-0f13-29bf-93af-fa76db6dddb9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "1uF")
+			(footprint "GPSAdapters:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C15849")
+				(field
+					(name "MPN") "CL10A105KB8NNNC")
+				(field
+					(name "Footprint") "GPSAdapters:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "GPSAdapters")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C15849")
+			)
+			(property
+				(name "MPN")
+				(value "CL10A105KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "GPS_10to8")
+			)
+			(property
+				(name "Sheetfile")
+				(value "GPS_10to8.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0812870b-57ec-68c7-019f-b0b534b5d77f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "B5819W")
+			(footprint "GPSAdapters:D_SOD-123")
+			(fields
+				(field
+					(name "LCSC") "C8598")
+				(field
+					(name "MPN") "B5819W SL")
+				(field
+					(name "Footprint") "GPSAdapters:D_SOD-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "GPSAdapters")
+				(part "D_Schottky")
+				(description "Schottky diode")
+			)
+			(property
+				(name "LCSC")
+				(value "C8598")
+			)
+			(property
+				(name "MPN")
+				(value "B5819W SL")
+			)
+			(property
+				(name "Sheetname")
+				(value "GPS_10to8")
+			)
+			(property
+				(name "Sheetfile")
+				(value "GPS_10to8.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7448c733-76ba-2071-076c-4442e9b2f285")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "10-PIN GPS PORT")
+			(footprint "GPSAdapters:JST_GH_SM10B-GHS-TB_1x10-1MP_P1.25mm_Horizontal")
+			(fields
+				(field
+					(name "LCSC") "C2683602")
+				(field
+					(name "MPN") "SM10B-GHS-TB")
+				(field
+					(name "Footprint") "GPSAdapters:JST_GH_SM10B-GHS-TB_1x10-1MP_P1.25mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "GPSAdapters")
+				(part "GH10_GPS_Safety")
+				(description "Pixhawk DS-009 'GPS + safety switch' port: Holybro GPS modules and Pixhawk 6X/6C GPS1")
+			)
+			(property
+				(name "LCSC")
+				(value "C2683602")
+			)
+			(property
+				(name "MPN")
+				(value "SM10B-GHS-TB")
+			)
+			(property
+				(name "Sheetname")
+				(value "GPS_10to8")
+			)
+			(property
+				(name "Sheetfile")
+				(value "GPS_10to8.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b0b6c958-405e-5042-6fe1-79298ee06893")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "MP")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "8-PIN CUBE GPS1")
+			(footprint "GPSAdapters:JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal_JUSHUO")
+			(fields
+				(field
+					(name "LCSC") "C2886771")
+				(field
+					(name "MPN") "GH125-S08DCA-00")
+				(field
+					(name "Footprint") "GPSAdapters:JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal_JUSHUO")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "GPSAdapters")
+				(part "GH8_Cube_GPS1")
+				(description "CubePilot GPS1 (Cube carrier boards); CubePilot's serial GPS (Here2 in serial mode)")
+			)
+			(property
+				(name "LCSC")
+				(value "C2886771")
+			)
+			(property
+				(name "MPN")
+				(value "GH125-S08DCA-00")
+			)
+			(property
+				(name "Sheetname")
+				(value "GPS_10to8")
+			)
+			(property
+				(name "Sheetfile")
+				(value "GPS_10to8.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "02e945b8-fce2-a156-020b-7e57f8eee750")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "MP")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "XC6206 3.3V")
+			(footprint "GPSAdapters:SOT-23")
+			(fields
+				(field
+					(name "LCSC") "C5446")
+				(field
+					(name "MPN") "XC6206P332MR-G")
+				(field
+					(name "Footprint") "GPSAdapters:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "GPSAdapters")
+				(part "XC6206P332MR")
+				(description "Positive 60-250mA Low Dropout Regulator, Fixed Output, SOT-23")
+			)
+			(property
+				(name "LCSC")
+				(value "C5446")
+			)
+			(property
+				(name "MPN")
+				(value "XC6206P332MR-G")
+			)
+			(property
+				(name "Sheetname")
+				(value "GPS_10to8")
+			)
+			(property
+				(name "Sheetfile")
+				(value "GPS_10to8.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Torex LDO Voltage Regulator Fixed Positive")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23?3*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9d7f4402-f343-db29-15b5-61039f31d300")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "GPSAdapters")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "GPSAdapters")
+			(part "D_Schottky")
+			(description "Schottky diode")
+			(footprints
+				(fp "TO-???*")
+				(fp "*_Diode_*")
+				(fp "*SingleDiode*")
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D_Schottky")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schottky diode")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "GPSAdapters")
+			(part "GH10_GPS_Safety")
+			(description "Pixhawk DS-009 'GPS + safety switch' port: Holybro GPS modules and Pixhawk 6X/6C GPS1")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "10-PIN GPS PORT")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Pixhawk DS-009 'GPS + safety switch' port: Holybro GPS modules and Pixhawk 6X/6C GPS1")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+5V")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "FC-TX→GPS-RX")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "FC-RX←GPS-TX")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "SCL")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "SDA")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "SAFETY-SW")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "SAFETY-LED")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "VDD_3V3")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "BUZZER-")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "MP")
+					(name "MP(GND)")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "GPSAdapters")
+			(part "GH8_Cube_GPS1")
+			(description "CubePilot GPS1 (Cube carrier boards); CubePilot's serial GPS (Here2 in serial mode)")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "8-PIN CUBE GPS1")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "CubePilot GPS1 (Cube carrier boards); CubePilot's serial GPS (Here2 in serial mode)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+5V")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "FC-TX→GPS-RX")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "FC-RX←GPS-TX")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "SCL")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "SDA")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "SAFETY-SW")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "SAFETY-LED")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "MP")
+					(name "MP(GND)")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "GPSAdapters")
+			(part "XC6206P332MR")
+			(description "Positive 60-250mA Low Dropout Regulator, Fixed Output, SOT-23")
+			(docs "https://www.torexsemi.com/file/xc6206/XC6206.pdf")
+			(footprints
+				(fp "SOT?23?3*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "XC6206P332MR")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "https://www.torexsemi.com/file/xc6206/XC6206.pdf")
+				(field
+					(name "Description") "Positive 60-250mA Low Dropout Regulator, Fixed Output, SOT-23")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "VO")
+					(type "power_out")
+				)
+				(pin
+					(num "3")
+					(name "VI")
+					(type "power_in")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "GPSAdapters")
+			(uri "${KIPRJMOD}/../lib/GPSAdapters.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "+3V3_LDO")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "VO_2")
+				(pintype "power_out")
+			)
+		)
+		(net
+			(code "2")
+			(name "+5V")
+			(class "Power")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "+5V_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "+5V_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "VI_3")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "3")
+			(name "/I2C_SCL")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "SCL_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "SCL_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/I2C_SDA")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "5")
+				(pinfunction "SDA_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "5")
+				(pinfunction "SDA_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/RX_GPS_TO_FC")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "FC-RX←GPS-TX_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "FC-RX←GPS-TX_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/SAFETY_LED")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "7")
+				(pinfunction "SAFETY-LED_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "7")
+				(pinfunction "SAFETY-LED_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/SAFETY_SW")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "6")
+				(pinfunction "SAFETY-SW_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "6")
+				(pinfunction "SAFETY-SW_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "/TX_FC_TO_GPS")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "FC-TX→GPS-RX_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "FC-TX→GPS-RX_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/VDD_3V3")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "8")
+				(pinfunction "VDD_3V3_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "GND")
+			(class "Power")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "10")
+				(pinfunction "GND_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "MP")
+				(pinfunction "MP(GND)_MP")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "MP")
+				(pinfunction "MP(GND)_MP")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "11")
+			(name "unconnected-(J1-BUZZER--Pad9)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "9")
+				(pinfunction "BUZZER-_9")
+				(pintype "passive+no_connect")
+			)
+		)
+	)
+)
