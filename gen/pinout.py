@@ -84,3 +84,12 @@ def net(sig):
 def pins_of(key):
     """[(pin number, signal key)] of one connector, pin 1 first."""
     return [(i + 1, s) for i, s in enumerate(CONNECTORS[key]["pins"])]
+
+# which port each board's connectors are, and the pins each board leaves open on purpose
+PORTS = {
+    "cube": {"J1": "10", "J2": "8"},
+    "any": {"J1": "10", "J2": "8", "J3": "6", "J4": "10", "J5": "8", "J6": "6"},
+}
+GPS_SIDE = {"cube": ["J1"], "any": ["J1", "J2", "J3"]}
+OPEN = {"cube": {("J1", 9): "BUZZER-: the Cube's 8-pin GPS1 has no buzzer line"}, "any": {}}
+DEBUG_HEADER = {"any": "J7"}            # even pin 2k carries the 10-pin port's pin k; odd pins ground

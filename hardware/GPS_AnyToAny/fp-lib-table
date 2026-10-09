@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "GPSAdapters")(type "KiCad")(uri "${KIPRJMOD}/../lib/GPSAdapters.pretty")(options "")(descr "gps-gh-adapters: every footprint the boards use"))
+)

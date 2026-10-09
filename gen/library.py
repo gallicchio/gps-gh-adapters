@@ -32,8 +32,7 @@ MODEL_PATH = "${KIPRJMOD}/../lib/" + LIB + ".3dshapes/"
 # symbol name in our library -> KiCad's stock lib_id
 STOCK_SYMBOLS = {
     "R": "Device:R", "C": "Device:C", "LED": "Device:LED", "D_Schottky": "Device:D_Schottky",
-    "XC6206P332MR": "Regulator_Linear:XC6206PxxxMR", "74LVC2G14": "74xGxx:74LVC2G14",
-    "Conn_02x10_Row_Letter_First": "Connector_Generic:Conn_02x10_Row_Letter_First",
+    "XC6206P332MR": "Regulator_Linear:XC6206PxxxMR",
     "MountingHole": "Mechanical:MountingHole", "PWR_FLAG": "power:PWR_FLAG",
 }
 
@@ -44,7 +43,7 @@ STOCK_FOOTPRINTS = {
         ("Connector_JST", "JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal"),
     "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal_JUSHUO":
         ("Connector_JST", "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal"),
-    "SOT-23": ("Package_TO_SOT_SMD", None), "SOT-363_SC-70-6": ("Package_TO_SOT_SMD", None),
+    "SOT-23": ("Package_TO_SOT_SMD", None),
     "D_SOD-123": ("Diode_SMD", None),
     "C_0603_1608Metric": ("Capacitor_SMD", None), "R_0603_1608Metric": ("Resistor_SMD", None),
     "LED_0805_2012Metric": ("LED_SMD", None),
@@ -93,6 +92,36 @@ def connector_symbol(key):
     return name, parse("\n".join(out))[0]
 
 
+DEBUG_PITCH = 12.7        # the schematic's bus lines' spacing: each signal pin sits under its line
+
+
+def debug_header_symbol():
+    """The 2x10 debugging header: the even pins (2, 4, ... 20) along the top, one under
+    each of the schematic's bus lines and named for its signal, in DS-009 order; the odd
+    pins (1 ... 19) along the bottom, all ground, one under each signal pin as on the
+    board.  Pin numbers are the footprint's (PinHeader_2x10: odd pads in one row, even in
+    the other).  The signals are on the even row because, turned so that row faces the
+    bus, the footprint puts pin 2 at the left: the signals then read in DS-009 order, left
+    to right, with the ground row under them."""
+    name = PARTS["HDR2X10"]["sym"].split(":", 1)[1]
+    sigs = PO.CONNECTORS["10"]["pins"]
+    n = len(sigs)
+    hw = (n - 1) * DEBUG_PITCH / 2 + 6.35
+    hh = 10.16                # the top pins' names run down inside, the even pins' GND up
+    out = kisch._hdr(name, "J", "2x10 2.54mm", hh + 1.27, keywords="logic analyser / USB-serial header")
+    out.append('(symbol "%s_0_1"' % name)
+    out.append(kisch._rect(-hw, hh, hw, -hh))
+    out.append(')')
+    out.append('(symbol "%s_1_1"' % name)
+    for i, sig in enumerate(sigs):
+        x = -(n - 1) * DEBUG_PITCH / 2 + i * DEBUG_PITCH
+        out.append(kisch._pin(str(2 * i + 2), PO.SIGNALS[sig]["pin_name"], x, hh + 5.08, 270, 5.08))
+        out.append(kisch._pin(str(2 * i + 1), "GND", x, -hh - 5.08, 90, 5.08))
+    out.append(')')
+    out += ['(embedded_fonts no)', ')']
+    return name, parse("\n".join(out))[0]
+
+
 def build_symbols(share):
     entries = []
     for name, stock_id in sorted(STOCK_SYMBOLS.items()):
@@ -103,6 +132,7 @@ def build_symbols(share):
         entries.append((name, node))
     for key in PO.CONNECTORS:
         entries.append(connector_symbol(key))
+    entries.append(debug_header_symbol())
     for net, down in sorted(PO.RAILS.items()):
         lib_id = kisch.power_lib_id(net)
         kisch.make_power(lib_id, net, down=down)

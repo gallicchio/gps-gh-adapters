@@ -505,13 +505,207 @@ def layout_cube(comps, nets):
     return bd, S, nfill
 
 
+def layout_any(comps, nets):
+    """GPS ANY-TO-ANY: the GPS-side ports J1-J3 down the left edge facing out, the flight
+    controller's J4-J6 down the right edge, nine bus columns on the bottom layer between
+    them at 2.54 mm, dropping straight into the debugging header J7's signal row; the
+    lamps in one column, the 3.3 V regulator in the gap on the right."""
+    W, H = 44.0, 93.0
+    BUS = ["5V", "TX", "RX", "SCL", "SDA", "SW", "LED", "3V3", "BZ"]
+    x0 = 12.2
+    col = {sig: x0 + 2.54 * i for i, sig in enumerate(BUS)}
+    # header centres: multiples of 1.25 on the left, 0.625 lower on the right, so every
+    # right-hand row falls halfway between two left-hand rows (the cube board's rule)
+    cyL = {"10": 17.5, "8": 37.5, "6": 55.0}
+    left = {"10": "J1", "8": "J2", "6": "J3"}
+    right = {"10": "J4", "8": "J5", "6": "J6"}
+    part_of = {"10": "GH10", "8": "GH8", "6": "GH6"}
+    PLACE = {}
+    for k in ("10", "8", "6"):
+        PLACE[left[k]] = (gh_inset(part_of[k]), cyL[k], 270)
+        PLACE[right[k]] = (W - gh_inset(part_of[k]), cyL[k] + 0.625, 90)
+    # J7: turned so its even (signal) row runs left to right above the odd (ground) row,
+    # pin 2 under the 5V column; its origin is pad 1
+    y7 = 74.8
+    PLACE["J7"] = (x0, y7 + 2.54, 90)
+    # the lamps: one column of LEDs, a row each
+    xl, xr = 21.0, 25.5
+    rows = {"5V": 63.0, "3V3": 65.5, "TX": 68.0, "RX": 70.5}
+    PLACE.update({"R1": (16.5, rows["5V"], 0), "D2": (xl, rows["5V"], 180),
+                  "R2": (xr, rows["3V3"], 0), "D3": (xl, rows["3V3"], 0),
+                  "R3": (xr, rows["TX"], 0), "D4": (xl, rows["TX"], 0),
+                  "R4": (xr, rows["RX"], 0), "D5": (xl, rows["RX"], 0)})
+    # the regulator, in the gap under J6
+    yu = 66.0
+    PLACE.update({"U1": (37.5, yu, 180), "C1": (34.6, yu + 0.775, 90), "C2": (40.5, yu - 0.95 + 0.775, 90),
+                  "D1": (42.6, yu + 1.7, 90)})
+    for i_, (x, y) in enumerate(((3.6, 3.6), (W - 3.6, 3.6), (3.6, H - 3.6), (W - 3.6, H - 3.6))):
+        PLACE["H%d" % (i_ + 1)] = (x, y, 0)
+    bd = Board(W, H)
+    bd.fids = []
+    bd.place(comps, nets, PLACE)
+    orient2(bd, "C1", *PLACE["C1"][:2], "+5V", "top")
+    orient2(bd, "C2", *PLACE["C2"][:2], "+3V3_LDO", "top")
+    orient2(bd, "D1", *PLACE["D1"][:2], "+3V3_LDO", "top")
+    for d, want in (("D2", "left"), ("D3", "right"), ("D4", "right"), ("D5", "right")):
+        anode = [p.GetNetname().lstrip("/") for p in bd.fps[d].Pads() if p.GetNumber() == "2"][0]
+        orient2(bd, d, *PLACE[d][:2], anode, want, rots=(0, 180))
+    orient2(bd, "R1", *PLACE["R1"][:2], "+5V", "left", rots=(0, 180))
+    for r in ("R2", "R3", "R4"):
+        orient2(bd, r, *PLACE[r][:2], "VDD_3V3", "right", rots=(0, 180))
+
+    seed("copper")
+    taps = {sig: [] for sig in BUS}
+    pins_rows = {}
+    for side, refs in (("L", left), ("R", right)):
+        for k, ref in refs.items():
+            pins = dict((sg, n) for n, sg in PO.pins_of(k))
+            for sg, n in pins.items():
+                a = bd.pad(ref, n)
+                pins_rows.setdefault(ref, {})[n] = a[1]
+                if sg == "GND":
+                    if side == "L":
+                        gv = (a[0] + 0.55, a[1] + 1.2)
+                    else:
+                        gv = (a[0] - 0.45, a[1] - 1.1)
+                    bd.track("GND", [a, (gv[0], a[1]), gv], PWR_W)
+                    bd.via("GND", *gv)
+                    continue
+                x = col[sg]
+                w = PWR_W if sg == "5V" else SIG_W
+                bd.track(PO.net(sg), [a, (x, a[1])], w)
+                near = [y for y in taps[sg] if abs(y - a[1]) < 1.0]
+                if near:
+                    # the same signal's via from the other side is 0.625 mm away: a short
+                    # stub to it, not a second hole 0.33 mm from the first
+                    bd.track(PO.net(sg), [(x, a[1]), (x, near[0])], w)
+                    continue
+                bd.via(PO.net(sg), x, a[1])
+                taps[sg].append(a[1])
+    # every left row against every right row: half a pitch apart
+    for a in [y for r in left.values() for y in pins_rows[r].values()]:
+        for c in [y for r in right.values() for y in pins_rows[r].values()]:
+            assert abs(abs(a - c) % 1.25 - 0.625) < 1e-6, (a, c)
+    # the columns, from their top via down to J7's signal pads
+    for i_, sg in enumerate(BUS):
+        p = bd.pad("J7", 2 * i_ + 2)
+        assert abs(p[0] - col[sg]) < 1e-6 and abs(p[1] - y7) < 1e-6, (sg, p)
+        bd.track(PO.net(sg), [(col[sg], min(taps[sg])), p], PWR_W if sg == "5V" else SIG_W, pcbnew.B_Cu)
+    # ---- the lamps ----
+    v5 = (col["5V"], rows["5V"])
+    bd.via("+5V", *v5)
+    d2a, d2k = net_pad(bd, "D2", "Net-(D2-A)"), net_pad(bd, "D2", "GND")
+    bd.track("+5V", [v5, net_pad(bd, "R1", "+5V")], 0.3)
+    bd.track("Net-(D2-A)", [net_pad(bd, "R1", "Net-(D2-A)"), d2a], 0.3)
+    bd.track("GND", [d2k, (23.63, rows["5V"])], 0.3)
+    bd.via("GND", 23.63, rows["5V"])
+    for sig, rref, dref, sink in (("3V3", "R2", "D3", None), ("TX", "R3", "D4", "TX"), ("RX", "R4", "D5", "RX")):
+        y = rows[sig]
+        v = (col["3V3"], y)
+        bd.via("VDD_3V3", *v)
+        an = "Net-(%s-A)" % dref
+        da, dk = net_pad(bd, dref, an), [B(p.GetPosition()) for p in bd.fps[dref].Pads() if p.GetNumber() == "1"][0]
+        bd.track("VDD_3V3", [v, net_pad(bd, rref, "VDD_3V3")], 0.3)
+        bd.track(an, [net_pad(bd, rref, an), da], 0.3)
+        if sink is None:
+            bd.track("GND", [dk, (18.55, y)], 0.3)
+            bd.via("GND", 18.55, y)
+        else:
+            bd.track(PO.net(sink), [dk, (col[sink], y)], SIG_W)
+            bd.via(PO.net(sink), col[sink], y)
+    # ---- the regulator: +5V across from the 5V column, out through D1 into the 3V3 column ----
+    y5f = 61.6
+    vin, vout, ug = bd.pad("U1", 3), bd.pad("U1", 2), bd.pad("U1", 1)
+    c1v, c1g = net_pad(bd, "C1", "+5V"), net_pad(bd, "C1", "GND")
+    c2v, c2g = net_pad(bd, "C2", "+3V3_LDO"), net_pad(bd, "C2", "GND")
+    d1a, d1k = net_pad(bd, "D1", "+3V3_LDO"), net_pad(bd, "D1", "VDD_3V3")
+    bd.via("+5V", col["5V"], y5f)
+    bd.track("+5V", [(col["5V"], y5f), (c1v[0], y5f), c1v, (vin[0], c1v[1])], 0.4)
+    bd.track("+5V", [(vin[0], c1v[1]), vin], 0.4)
+    bd.track("GND", [c1g, (c1g[0], c1g[1] + 0.9)], 0.4)
+    bd.via("GND", c1g[0], c1g[1] + 0.9)
+    bd.track("GND", [ug, (ug[0], ug[1] + 0.95)], 0.4)
+    bd.via("GND", ug[0], ug[1] + 0.95)
+    bd.track("+3V3_LDO", [vout, c2v, (d1a[0], c2v[1]), d1a], 0.3)
+    bd.track("GND", [c2g, (c2g[0], c2g[1] + 1.0)], 0.4)
+    bd.via("GND", c2g[0], c2g[1] + 1.0)
+    y3 = 69.25
+    bd.track("VDD_3V3", [d1k, (d1k[0], y3), (col["3V3"], y3)], 0.3)
+    bd.via("VDD_3V3", col["3V3"], y3)
+    # stitching
+    for x, y in ((6.0, 63.5), (6.0, 70.0), (38.0, 72.0), (21.5, 5.5), (7.6, 91.6), (36.4, 91.6), (40.0, 79.5)):
+        bd.via("GND", x, y)
+    for x, y in ((1.8, 62.5), (W - 1.8, 72.0), (W / 2, H - 1.7)):
+        bd.fiducial(x, y)
+    bd.layer_markers(2.0, 68.0)
+    nfill = bd.pour_ground()
+
+    # ---- silkscreen ----
+    seed("silk")
+    S = SK.Silk(bd.b, P, B, W, H)
+    S.obstacles(bd.fps)
+    S.keep_graphics(bd.fps)
+    for ref, fp in bd.fps.items():
+        fp.Reference().SetLayer(pcbnew.F_Fab)
+    for k in ("10", "8", "6"):
+        L, R = left[k], right[k]
+        xa = bd.pad(L, 1)[0] + 0.85 + 0.3
+        xb = bd.pad(R, 1)[0] - 0.85 - 0.3
+        label_column(S, L, k, "left", xa, pins_rows[L])
+        label_column(S, R, k, "right", xb, pins_rows[R])
+        S.label(PO.CONNECTORS[k]["short"], xa + 0.8, pins_rows[L][1] - 1.5, h=0.8, w=0.65, justify="left")
+        S.label(PO.CONNECTORS[k]["short"], xb, pins_rows[R][1] + 1.5, h=0.8, w=0.65, justify="right")
+    S.label("GPS ANY-TO-ANY", W / 2, 2.2, h=1.5, w=1.3, stroke=0.25)
+    S.label("ALL SIX PORTS ARE WIRED ALIKE", W / 2, 4.4, h=0.8, w=0.65)
+    S.label("← GPS SIDE", 0.9, 7.6, h=0.9, w=0.8, justify="left")
+    S.label("FLIGHT CONTROLLER →", W - 0.9, 7.6, h=0.9, w=0.75, justify="right")
+    for sig in rows:
+        S.label(sig, 27.4 if sig != "5V" else 25.0, rows[sig], h=0.8, w=0.65, justify="left")
+    J7names = [PO.SIGNALS[sg]["silk"].replace("FC ", "") for sg in PO.CONNECTORS["10"]["pins"]]
+    for i_, t in enumerate(J7names):
+        S.label(t, x0 + 2.54 * i_, y7 - 2.0, h=0.8, w=0.6)
+        S.label("GND", x0 + 2.54 * i_, y7 + 2.54 + 2.25, h=0.8, w=0.6)
+    # the regulator's block
+    S.label("3.3V FOR PIN 8", 37.6, 62.65, h=0.8, w=0.62)
+    S.label("U1", 36.0, 68.55, h=0.8, w=0.7)
+    S.label("C1", 33.55, yu + 0.775, h=0.8, w=0.7, justify="right")
+    S.label("D1", 41.2, 70.6, h=0.8, w=0.7, justify="right")
+    # notes in the bottom band, between the holes
+    notes = ["TX, RX: AS THE FLIGHT CONTROLLER SEES THEM.",
+             "LAMPS: TX AND RX LIGHT WHILE THE LINE IS LOW.",
+             "PIN 8, 3V3, IS MADE HERE IF NO 10-PIN FC GIVES IT.",
+             "USB-SERIAL ON J7: TX TO TX, RX TO RX, GND TO GND;",
+             "UNPLUG THE FLIGHT CONTROLLER FIRST."]
+    for k_, t in enumerate(notes):
+        S.label(t, 7.4, 81.7 + 1.36 * k_, h=0.8, w=0.6, justify="left")
+    S.label(BI.URL, W / 2, H - 3.75, h=0.8, w=0.62)
+
+    # ---- back (mirrored) ----
+    S.label("GPS ANY-TO-ANY", W / 2, 2.2, h=1.3, w=1.1, stroke=0.2, bottom=True)
+    S.label("JST-GH GPS PORT ADAPTER AND DEBUGGER", W / 2, 4.3, h=0.8, w=0.62, bottom=True)
+    S.label("GPS SIDE →", 0.9, 7.6, h=0.9, w=0.8, justify="right", bottom=True)
+    S.label("← FC SIDE", W - 0.9, 7.6, h=0.9, w=0.8, justify="left", bottom=True)
+    long1 = {"5V": "+5V", "TX": "TX: FC TO GPS", "RX": "RX: GPS TO FC", "SCL": "I2C SCL", "SDA": "I2C SDA",
+             "SW": "SAFETY SW", "LED": "SAFETY LED", "3V3": "VDD 3V3", "BZ": "BUZZER-", "GND": "GND"}
+    for k in ("10", "8", "6"):
+        for num, sig in PO.pins_of(k):
+            S.label("%d %s" % (num, long1[sig]), 0.8, pins_rows[left[k]][num], h=0.8, w=0.6, bottom=True,
+                    justify="right", what="%s pin %d back label" % (left[k], num))
+            S.label("%d %s" % (num, long1[sig]), W - 0.8, pins_rows[right[k]][num], h=0.8, w=0.6, bottom=True,
+                    justify="left", what="%s pin %d back label" % (right[k], num))
+    r = S.qr("https://" + BI.URL, 30.0, 84.75, 9.0, margin=0.4)
+    ident = [("github.com/gallicchio/", 0.85), ("gps-gh-adapters", 0.85), ("rev %s  %s" % (BI.REV, BI.DATE), 0.8),
+             ("Jason Gallicchio and Claude", 0.8), ("CERN-OHL-P-2.0", 0.8)]
+    for k_, (t, h) in enumerate(ident):
+        S.label(t, 15.5, 81.0 + 1.42 * k_, h=h, w=0.62, bottom=True)
+    return bd, S, nfill
+
+
 def main():
     args = [a for a in sys.argv[1:] if a != "--inside"]
     pcbnew.KIID.SeedGenerator(1010)
     comps, nets = read_netlist(BI.NETLIST)
-    if BI.ANY:
-        raise SystemExit("not yet")
-    bd, S, nfill = layout_cube(comps, nets)
+    bd, S, nfill = (layout_any if BI.ANY else layout_cube)(comps, nets)
     for m in S.problems:
         print("   SILK:", m)
     bd.b.Save(BI.PCB)

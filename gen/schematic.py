@@ -217,7 +217,7 @@ def cube():
 # ---------------------------------------------------------------------------
 def draw():
     global S
-    S = kisch.Sch(BI.NAME, BI.NAME + ".kicad_sch", paper="A4",
+    S = kisch.Sch(BI.NAME, BI.NAME + ".kicad_sch", paper="A3" if BI.ANY else "A4",
                   title="%s: %s" % (BI.TITLE, BI.SUBTITLE), rev=BI.REV, date=BI.DATE,
                   company=BI.AUTHORS + "  --  https://" + BI.URL,
                   comments=["Made by gen/schematic.py from gen/pinout.py and gen/parts.py: edit those",
@@ -230,7 +230,151 @@ def draw():
 
 
 def any_to_any():
-    raise SystemExit("not yet drawn")
+    """GPS ANY-TO-ANY: three ports on the GPS's side (left), three on the flight
+    controller's (right), every signal on one vertical line between them that drops into
+    the debugging header; the 3.3 V for the 10-pin ports' pin 8; four lamps."""
+    BUS = ["5V", "TX", "RX", "SCL", "SDA", "SW", "LED", "3V3", "BZ"]     # GND by symbols
+    X0, PITCH = 139.7, 12.7
+    xbus = {sig: X0 + i * PITCH for i, sig in enumerate(BUS)}
+    XL, XR = 63.5, 330.2
+    YS = {"10": 63.5, "8": 119.38, "6": 167.64}
+    refs_l = {"10": "J1", "8": "J2", "6": "J3"}
+    refs_r = {"10": "J4", "8": "J5", "6": "J6"}
+    top = {}                       # the topmost point of each bus line
+    taps = {sig: [] for sig in BUS}
+    conns = []
+    for key in ("10", "8", "6"):
+        for side, X, refs in (("l", XL, refs_l), ("r", XR, refs_r)):
+            Jx = connector(key, refs[key], X, YS[key], gps_side=(side == "l"))
+            conns.append(Jx)
+            pins = dict((sig, n) for n, sig in PO.pins_of(key))
+            for sig, n in pins.items():
+                a = Jx.pin(str(n))
+                if sig == "GND":
+                    continue
+                xb = xbus[sig]
+                W(a, (xb, a[1]))
+                taps[sig].append(a[1])
+            # ground pin and mounting pads, joined and to ground
+            g = Jx.pin(str(pins["GND"]))
+            mp = Jx.pin("MP")
+            dx = 2.54 if side == "l" else -2.54
+            W(g, (g[0] + dx, g[1]))
+            W(mp, (mp[0] + dx, mp[1]))
+            W((g[0] + dx, g[1]), (g[0] + dx, mp[1] + 2.54))
+            J(g[0] + dx, mp[1])
+            gnd(g[0] + dx, mp[1] + 2.54)
+    # the debugging header under the bus, its signal pins under the lines
+    JX = X0 + 4.5 * PITCH
+    JY = 233.68
+    J7 = part("HDR2X10", "J7", JX, JY, ref_at=(JX - 65.0, JY - 0.8), val_at=(JX - 65.0, JY + 0.8), justify="right")
+    for i, sig in enumerate(BUS):
+        p = J7.pin(str(2 * i + 2))
+        assert abs(p[0] - xbus[sig]) < 0.01, (sig, p)
+        ys = sorted(taps[sig])
+        W((xbus[sig], ys[0]), p)
+        for y in ys[1:]:
+            J(xbus[sig], y)
+    # its ground pins: the bottom row, and pin 20 round the end
+    gpins = [J7.pin(str(2 * i + 1)) for i in range(10)]
+    yb = gpins[0][1] + 2.54
+    for q in gpins:
+        W(q, (q[0], yb))
+    p19 = J7.pin("20")
+    xr = p19[0] + 10.16
+    W((gpins[0][0] - 10.16, yb), (xr, yb))
+    for q in gpins:
+        J(q[0], yb)
+    W(p19, (p19[0], p19[1] - 3.81), (xr, p19[1] - 3.81), (xr, yb))
+    gnd(gpins[0][0] - 5.08, yb)
+    J(gpins[0][0] - 5.08, yb)
+    pwr_flag(gpins[0][0] - 10.16, yb)
+    # +5V names the 5V line at its top; every other line carries its net's name in the gap
+    # between the 10 and 8-pin ports, written along the line
+    S.power("+5V", xbus["5V"], min(taps["5V"]))
+    for sig in BUS[1:]:
+        S.label(xbus[sig], 99.06, PO.net(sig), rot=90, size=1.0)
+
+    # ---- the 3.3 V for pin 8, at the bottom right: its output loops under it to the 3V3 line ----
+    yl = 193.04
+    k, u = ldo(xbus["BZ"] + 33.02, yl)
+    ylow = yl + 15.24
+    assert ylow < J7.pin("15")[1] - 2.0, "the 3V3 loop must meet the line above J7's pin"
+    xk = k[0] + 5.08
+    W(k, (xk, k[1]), (xk, ylow), (xbus["3V3"], ylow))
+    J(xbus["3V3"], ylow)
+    # the 3V3 lamp hangs from the loop, through 1 k
+    xl3 = xk
+    t, b = vpart("R1K", "R2", xl3 + 7.62, ylow + 3.81, ref_at=(xl3 + 9.5, ylow + 3.5), val_at=(xl3 + 9.5, ylow + 4.1))
+    W((xk, ylow), (xl3 + 7.62, ylow))
+    J(xk, ylow)
+    d3 = part("LED_Y", "D3", xl3 + 7.62, b[1] + 6.35, rot=90, value="3V3 yellow",
+              ref_at=(xl3 + 10.1, b[1] + 6.0), val_at=(xl3 + 10.1, b[1] + 6.6))
+    W(b, d3.pin("2"))
+    gnd(*d3.pin("1"))
+
+    # ---- the TX and RX lamps: 1 k and a yellow LED from VDD_3V3 into the line, lit while
+    # the line is low (a UART idles high) ----
+    # (RX's lamp on the left, its wire under TX's, so the two never cross)
+    for sig, rref, dref, xl, drop in (("TX", "R3", "D4", 119.38, 2.54), ("RX", "R4", "D5", 101.6, 5.08)):
+        yt0 = 193.04
+        S.power("VDD_3V3", xl, yt0)
+        t, b = vpart("R1K", rref, xl, yt0 + 3.81)
+        W((xl, yt0), t)
+        d = part("LED_Y", dref, xl, b[1] + 6.35, rot=90, value="%s yellow" % sig,
+                 ref_at=(xl + 2.5, b[1] + 6.0), val_at=(xl + 2.5, b[1] + 6.6))
+        W(b, d.pin("2"))
+        kx = d.pin("1")
+        assert kx[1] > b[1], "the LED's cathode should be at the bottom"
+        W(kx, (kx[0], kx[1] + drop), (xbus[sig], kx[1] + drop))
+        J(xbus[sig], kx[1] + drop)
+    # VDD_3V3 is driven through D1 or by a 10-pin flight controller
+    W((101.6, 193.04), (96.52, 193.04))
+    pwr_flag(96.52, 193.04)
+    # the 5 V lamp
+    x5l, y5l = 30.48, 198.12
+    S.power("+5V", x5l, y5l)
+    t, b = vpart("R2K2", "R1", x5l, y5l + 3.81)
+    W((x5l, y5l), t)
+    W((x5l, y5l), (x5l + 5.08, y5l))
+    pwr_flag(x5l + 5.08, y5l)                  # the connectors drive +5V
+    d2 = part("LED_G", "D2", x5l, b[1] + 6.35, rot=90, value="5V green",
+              ref_at=(x5l + 2.5, b[1] + 6.0), val_at=(x5l + 2.5, b[1] + 6.6))
+    W(b, d2.pin("2"))
+    gnd(*d2.pin("1"))
+    # mounting holes
+    for i, x in enumerate((365.76, 375.92, 386.08, 396.24)):
+        part("HOLE", "H%d" % (i + 1), x, 33.02, ref_at=(x - 1.8, 29.5), val_at=(x - 1.8, 37.5))
+
+    # ---- notes ----
+    note(17.78, 25.4,
+         "Any GPS port to any GPS port, for the bench: three JST-GH ports on the GPS's side, three on the "
+         "flight controller's, all wired alike, so a GPS on any one of them reaches a flight controller on "
+         "any other (and two of a size make a tap you can probe). The headers on the left are labelled "
+         "for the GPS and those on the right for the flight controller, only to say which way to think: "
+         "electrically the six are one. Every signal also comes out on J7, over a ground, for a logic "
+         "analyser or a 3.3 V USB-serial cable.", cols=120, size=1.27)
+    note(355.6, 40.64, "H1-H4: M3 holes at the corners, for standoffs on the bench.", cols=24)
+    note(246.38, 83.82,
+         "One line per signal, in Pixhawk DS-009 order. Each port's pin joins the line of its signal: "
+         "pins 1-5 on all six ports, SAFETY SW and LED on the 10 and 8-pin ports, VDD_3V3 and BUZZER- on "
+         "the 10-pin ports; every port's ground and mounting pads to ground. TX and RX are named as the "
+         "flight controller sees them.", cols=52)
+    note(246.38, 137.16,
+         "VDD_3V3 for a 10-pin GPS's safety button, its LED and its LED-driver chip, made here when no "
+         "10-pin flight controller supplies it. Through the B5819W it gives about 3.05 V, so a 10-pin "
+         "FC's own 3.3 V wins and the XC6206 never drives it.", cols=52, color=WHY)
+    note(17.78, 236.22,
+         "Lamps. 5V (green): the flight controller powers the ports. 3V3: pin 8 has 3.3 V. TX, RX "
+         "(yellow): lit while the line is low, so they flicker as bytes pass (a UART idles high). "
+         "Each draws about 1 mA from the line's driver while the line is low, nothing while it is high: "
+         "no load a push-pull UART output notices (u-blox and STM32 pins sink several mA at 0.4 V).",
+         cols=60)
+    note(144.78, 256.54,
+         "J7: even pins carry the signals, each over a ground pin. A 3.3 V USB-serial cable can play the "
+         "flight controller: its TX to FC TX (pin 4), its RX to FC RX (pin 6), ground to any odd pin; "
+         "unplug the real flight controller first. Its 5 V on pin 2 can power the GPS.", cols=66)
+    return conns
 
 
 def main():

@@ -1,0 +1,4 @@
+(version 1)
+# Written by gen/project.py.  Edit that, not this.
+# (no silk_clearance rule: KiCad 10 then reports every designator against Fab
+#  text and courtyards as a silkscreen overlap; its built-in silk checks stay on)
