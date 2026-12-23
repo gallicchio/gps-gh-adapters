@@ -190,6 +190,13 @@ The steps, and how to run one of them or one board, are listed at the top of `bu
 | `docs/` | PINOUTS.md, schematics (PDF), renders |
 | `CLAUDE_CODE_CHAT.md` | how the design was made: every prompt and response |
 
+## Design rules
+
+The documents and code here cite `CLAUDE_PCB.md` by section number. That file is now
+[ai-pcb-design](https://github.com/gallicchio/ai-pcb-design), a public guide to the lessons of
+these boards; its [LEGACY.md](https://github.com/gallicchio/ai-pcb-design/blob/main/LEGACY.md)
+says where each old section went.
+
 ## Licence
 
 Hardware: CERN-OHL-P-2.0. Scripts: MIT. See `LICENSE`. KiCad's library parts are
